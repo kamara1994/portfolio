@@ -22,7 +22,7 @@ const META: Record<string, { img?: string; tile?: { top: string; main: string; b
   'Practical SOC Analyst Associate (PSAA)': { img: '/certs/tcm-psaa.webp', when: 'Mar 2026', area: 'SOC operations, alert triage, incident response' },
   'PenTest+': { img: '/certs/pentest-plus.webp', when: 'Mar 2026', area: 'Penetration testing and vulnerability assessment' },
   'Network Vulnerability Assessment Professional (CNVP)': { img: '/certs/cnvp.png', when: 'Mar 2026', area: 'Stackable credential · Security+ and PenTest+ · Vulnerability assessment and penetration testing' },
-  'AWS Certified Solutions Architect – Associate': { tile: { top: 'AWS', main: 'SAA', bg: '#232F3E' }, when: 'Dec 2026', area: 'Resilient, secure, high-performing and cost-optimized AWS architectures' },
+  'AWS Certified Solutions Architect – Associate': { img: 'https://d1.awsstatic.com/onedam/marketing-channels/website/aws/zh_TW/events/approved/images/summits/taipei/training-and-certification/lan.f5470fcc31bba569d878b2671a3c3eb65cbc5a1c.png', when: 'Dec 2026', area: 'Resilient, secure, high-performing and cost-optimized AWS architectures' },
   'AWS Security Specialty': { tile: { top: 'AWS', main: 'SCS', bg: '#1B2433' }, area: 'Studying now: AWS security services and design' },
 }
 
