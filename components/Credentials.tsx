@@ -22,7 +22,8 @@ const META: Record<string, { img?: string; tile?: { top: string; main: string; b
   'Practical SOC Analyst Associate (PSAA)': { img: '/certs/tcm-psaa.webp', when: 'Mar 2026', area: 'SOC operations, alert triage, incident response' },
   'PenTest+': { img: '/certs/pentest-plus.webp', when: 'Mar 2026', area: 'Penetration testing and vulnerability assessment' },
   'Network Vulnerability Assessment Professional (CNVP)': { img: '/certs/cnvp.png', when: 'Mar 2026', area: 'Stackable credential · Security+ and PenTest+ · Vulnerability assessment and penetration testing' },
-  'AWS Certified Solutions Architect – Associate': { img: 'https://d1.awsstatic.com/onedam/marketing-channels/website/aws/zh_TW/events/approved/images/summits/taipei/training-and-certification/lan.f5470fcc31bba569d878b2671a3c3eb65cbc5a1c.png', when: 'Dec 2026', area: 'Resilient, secure, high-performing and cost-optimized AWS architectures' },
+  'AWS Certified Solutions Architect – Associate': { img: 'https://images.credly.com/size/340x340/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png', when: 'Dec 2026', area: 'Resilient, secure, high-performing and cost-optimized AWS architectures' },
+  'AWS Academy Graduate – Cloud Foundations': { img: 'https://images.credly.com/images/73e4a58b-a8ef-41a3-a7db-9183dd269882/twitter_thumb_201604_image.png', when: 'Mar 2025', area: 'Training credential · AWS cloud concepts, core services, architecture, pricing and support' },
   'AWS Security Specialty': { tile: { top: 'AWS', main: 'SCS', bg: '#1B2433' }, area: 'Studying now: AWS security services and design' },
 }
 
@@ -35,12 +36,13 @@ const DETAIL: Record<string, { id: string; skills: string[]; projectIds: string[
   'PenTest+': { id: 'credential-pentest-plus', skills: ['Reconnaissance','Vulnerability analysis','Penetration testing','Exploitation concepts','Reporting'], projectIds: ['cyber375-vuln-assess','cyber375-network-threat'] },
   'Network Vulnerability Assessment Professional (CNVP)': { id: 'credential-cnvp', skills: ['Network security','Vulnerability assessment','Reconnaissance','Risk management','Penetration testing'], projectIds: ['cyber375-vuln-assess','cyber375-network-threat'] },
   'AWS Certified Solutions Architect – Associate': { id: 'credential-aws-saa', skills: ['Secure architecture design','VPC networking','IAM','High availability','Cost optimization'], projectIds: ['fortress-v2','cloud-cafe-architecture','aws-vpc-peering'] },
+  'AWS Academy Graduate – Cloud Foundations': { id: 'credential-aws-cloud-foundations', skills: ['AWS cloud fundamentals','Core AWS services','Cloud architecture','AWS pricing and support'], projectIds: ['cloud-cafe-architecture','aws-vpc-peering'] },
   'AWS Security Specialty': { id: 'credential-aws-security', skills: ['IAM','Cloud logging','Network security','Data protection'], projectIds: ['aws-iam-security','aws-vpc-peering','cloud-cafe-architecture'] },
 }
 const publicCredential = (c: typeof certs[number]) => c.credlyUrl || (c.name === 'Practical SOC Analyst Associate (PSAA)' ? VERIFY[c.name].href : undefined)
 
 // Strongest first for SOC, security and cloud roles
-const ORDER = ['Security+', 'Practical SOC Analyst Associate (PSAA)', 'CCNA', 'PenTest+', 'AWS Certified Solutions Architect – Associate', 'Network Vulnerability Assessment Professional (CNVP)', 'AWS Security Specialty']
+const ORDER = ['Security+', 'Practical SOC Analyst Associate (PSAA)', 'CCNA', 'PenTest+', 'AWS Certified Solutions Architect – Associate', 'Network Vulnerability Assessment Professional (CNVP)', 'AWS Academy Graduate – Cloud Foundations', 'AWS Security Specialty']
 const rank = (n: string) => { const i = ORDER.indexOf(n); return i === -1 ? 99 : i }
 const PHONE_FIRST = 3
 
@@ -81,7 +83,7 @@ export default function Credentials() {
                 <div className="cred-art" aria-hidden="true">
                   {m.img ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={m.img} alt="" width={240} height={240} loading="lazy" decoding="async" />
+                    <img src={m.img} alt="" width={240} height={240} loading="lazy" decoding="async" onError={e => { e.currentTarget.style.visibility = 'hidden' }} />
                   ) : m.tile ? (
                     <div className="cred-art-tile" style={{ background: m.tile.bg }}>
                       <span>{m.tile.top}</span>
