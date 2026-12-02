@@ -129,7 +129,7 @@ const TOPICS: { keys: string[]; reply: () => PwezaReply }[] = [
     }),
   },
   {
-    keys: ['cert', 'certs', 'certification', 'certifications', 'certified', 'security+', 'ccna', 'pentest', 'pentest+', 'psaa', 'credential', 'credentials'],
+    keys: ['cert', 'certs', 'certification', 'certifications', 'certified', 'security+', 'ccna', 'pentest', 'pentest+', 'psaa', 'credential', 'credentials', 'aws', 'saa', 'solutions architect'],
     reply: () => {
       const earned = certs.filter((c) => c.status === 'earned').map((c) => c.name.replace(/ —.*$/, ''))
       const pending = certs.filter((c) => c.status !== 'earned').map((c) => c.name)
@@ -228,7 +228,7 @@ const TOPICS: { keys: string[]; reply: () => PwezaReply }[] = [
 
 function fitReply(t: string): PwezaReply {
   if (has(t, ['cloud', 'aws'])) return {
-    text: 'For cloud security, the evidence is FORTRESS v2: a Terraform-deployed AWS lab where he verified log ingestion, a CloudWatch alarm, and SNS alerting end to end. His AWS Security Specialty is in progress, not earned yet.',
+    text: 'For cloud security, the evidence is FORTRESS v2: a Terraform-deployed AWS lab where he verified log ingestion, a CloudWatch alarm, and SNS alerting end to end. He is AWS Certified Solutions Architect – Associate (December 2026), and his AWS Security Specialty is in progress.',
     links: [projectLink('fortress-v2'), LINKS.credentials],
   }
   if (has(t, ['soc', 'analyst', 'blue team', 'detection'])) return {

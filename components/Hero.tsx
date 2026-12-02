@@ -7,6 +7,7 @@ const CERTS = [
   { name: 'PenTest+', img: '/certs/pentest-plus.webp' },
   { name: 'CCNA', img: '' },
   { name: 'PSAA', img: '/certs/tcm-psaa.webp' },
+  { name: 'AWS SAA', img: '' },
 ]
 
 /** Phone and tablet: the same name | portrait | focus composition as desktop, scaled to fit. */
@@ -80,7 +81,7 @@ function PhoneHero() {
         </div>
         <p className="now-line mt-5">
           <span className="now-tag">Now</span>
-          Final semester, and preparing for the AWS Security Specialty exam.
+          Just earned AWS Solutions Architect – Associate. Final semester, now preparing for AWS Security Specialty.
         </p>
       </div>
     </div>
@@ -143,7 +144,7 @@ export default function Hero() {
             <p className="mt-3 text-[15px] text-smoke">B.S. Cybersecurity, BYU-Idaho, graduating December 2026</p>
             <p className="now-line mt-4">
               <span className="now-tag">Now</span>
-              Final semester, and preparing for the AWS Security Specialty exam.
+              Just earned AWS Solutions Architect – Associate. Final semester, now preparing for AWS Security Specialty.
             </p>
           </div>
 

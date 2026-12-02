@@ -48,6 +48,13 @@ export const certs: Cert[] = [
     expires: 'March 2029',
   },
   {
+    name: 'AWS Certified Solutions Architect – Associate',
+    issuer: 'Amazon Web Services',
+    status: 'earned',
+    date: 'December 2, 2026',
+    expires: 'December 2029',
+  },
+  {
     name: 'AWS Security Specialty',
     issuer: 'Amazon Web Services',
     status: 'progress',

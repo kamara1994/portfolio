@@ -15,7 +15,7 @@ import CursorLight from '@/components/CursorLight'
 
 const SITE = 'https://josephkamara.vercel.app'
 const DESCRIPTION =
-  'Cybersecurity engineer building SOC automation, AWS cloud security labs, and AI security tools. Security+, PenTest+, CCNA, PSAA. B.S. Cybersecurity, BYU-Idaho, December 2026.'
+  'Cybersecurity engineer building SOC automation, AWS cloud security labs, and AI security tools. Security+, PenTest+, CCNA, PSAA, AWS Solutions Architect – Associate. B.S. Cybersecurity, BYU-Idaho, December 2026.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

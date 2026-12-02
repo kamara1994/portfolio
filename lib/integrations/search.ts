@@ -39,7 +39,7 @@ export async function companyIntel(company: string): Promise<Intel | null> {
   const all = [...(about?.results || []), ...(jobs?.results || [])]
   const notes = [about?.answer, jobs?.answer, ...all.map((h, i) => `[${i + 1}] ${h.title}: ${h.content}`)].filter(Boolean).join('\n').slice(0, 6000)
   const text = await ask(
-    'You brief Joseph Allan Kamara, an entry-level cybersecurity candidate (SOC, cloud security, BYU-Idaho Dec 2026, Security+/CCNA/PenTest+/PSAA), on a company that just showed interest in his portfolio. Use ONLY the notes. Plain text, no markdown headings, max 120 words, these labelled lines: What they do: · Security angle: · Hiring signals: · Pitch angle: (one line on which of his strengths to lead with). Say "unknown" rather than guess.',
+    'You brief Joseph Allan Kamara, an entry-level cybersecurity candidate (SOC, cloud security, BYU-Idaho Dec 2026, Security+/CCNA/PenTest+/PSAA/AWS Solutions Architect – Associate), on a company that just showed interest in his portfolio. Use ONLY the notes. Plain text, no markdown headings, max 120 words, these labelled lines: What they do: · Security angle: · Hiring signals: · Pitch angle: (one line on which of his strengths to lead with). Say "unknown" rather than guess.',
     `COMPANY: ${name}\nNOTES:\n${notes}`, 320,
   )
   const intel: Intel = { company: name, text: text || (about?.answer || jobs?.answer || '').slice(0, 600), sources: all.slice(0, 4).map(({ title, url }) => ({ title, url })) }

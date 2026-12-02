@@ -37,13 +37,13 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: 'cloud', title: 'Cloud Security', icon: 'cloud',
     summary: 'AWS security monitoring, deployed as code and verified with evidence.',
     skills: [
-      { name: 'Terraform IaC', what: 'Deployed an isolated five-resource AWS lab as code.', projects: ['fortress-v2', 'blue-x'] },
-      { name: 'CloudWatch Logs', what: 'Ingested six synthetic JSON security events into a log group.', projects: ['fortress-v2'] },
+      { name: 'Terraform IaC', what: 'Deployed an isolated five-resource AWS lab as code.', projects: ['fortress-v2', 'blue-x'], certs: ['AWS SAA'] },
+      { name: 'CloudWatch Logs', what: 'Ingested six synthetic JSON security events into a log group.', projects: ['fortress-v2'], certs: ['AWS SAA'] },
       { name: 'Metric Filters', what: 'JSON metric filter turning matching events into a security metric.', projects: ['fortress-v2'] },
-      { name: 'CloudWatch Alarms', what: 'Threshold alarm with an observed OK-to-ALARM transition.', projects: ['fortress-v2'] },
-      { name: 'Amazon SNS', what: 'Alarm action to an SNS topic with confirmed email delivery.', projects: ['fortress-v2'] },
+      { name: 'CloudWatch Alarms', what: 'Threshold alarm with an observed OK-to-ALARM transition.', projects: ['fortress-v2'], certs: ['AWS SAA'] },
+      { name: 'Amazon SNS', what: 'Alarm action to an SNS topic with confirmed email delivery.', projects: ['fortress-v2'], certs: ['AWS SAA'] },
       { name: 'AWS CLI', what: 'Queried logs, metric statistics, and alarm history.', projects: ['fortress-v2'] },
-      { name: 'AWS Lambda', what: 'Serverless functions in the threat classification pipeline.', projects: ['blue-x'] },
+      { name: 'AWS Lambda', what: 'Serverless functions in the threat classification pipeline.', projects: ['blue-x'], certs: ['AWS SAA'] },
     ],
   },
   {
