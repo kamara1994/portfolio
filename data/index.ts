@@ -56,6 +56,13 @@ export const certs: Cert[] = [
     expires: 'December 2029',
   },
   {
+    name: 'AWS Academy Graduate – Cloud Foundations',
+    issuer: 'Amazon Web Services',
+    status: 'earned',
+    date: 'March 1, 2025',
+    credlyUrl: 'https://www.credly.com/badges/dc685948-b584-4701-8738-8f12ca19c017/public_url',
+  },
+  {
     name: 'AWS Security Specialty',
     issuer: 'Amazon Web Services',
     status: 'progress',
