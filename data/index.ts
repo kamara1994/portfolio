@@ -52,6 +52,7 @@ export const certs: Cert[] = [
     issuer: 'Amazon Web Services',
     status: 'earned',
     date: 'December 2, 2026',
+    credlyUrl: 'https://www.credly.com/badges/96bf2848-ad28-4122-a6c7-86a8a698cf6b/public_url',
     expires: 'December 2029',
   },
   {
