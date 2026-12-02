@@ -22,8 +22,8 @@ const META: Record<string, { img?: string; tile?: { top: string; main: string; b
   'Practical SOC Analyst Associate (PSAA)': { img: '/certs/tcm-psaa.webp', when: 'Mar 2026', area: 'SOC operations, alert triage, incident response' },
   'PenTest+': { img: '/certs/pentest-plus.webp', when: 'Mar 2026', area: 'Penetration testing and vulnerability assessment' },
   'Network Vulnerability Assessment Professional (CNVP)': { img: '/certs/cnvp.png', when: 'Mar 2026', area: 'Stackable credential · Security+ and PenTest+ · Vulnerability assessment and penetration testing' },
-  'AWS Certified Solutions Architect – Associate': { img: 'https://images.credly.com/size/340x340/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png', when: 'Dec 2026', area: 'Resilient, secure, high-performing and cost-optimized AWS architectures' },
-  'AWS Academy Graduate – Cloud Foundations': { img: 'https://images.credly.com/images/73e4a58b-a8ef-41a3-a7db-9183dd269882/twitter_thumb_201604_image.png', when: 'Mar 2025', area: 'Training credential · AWS cloud concepts, core services, architecture, pricing and support' },
+  'AWS Certified Solutions Architect – Associate': { img: 'https://images.credly.com/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png', when: 'Dec 2026', area: 'Resilient, secure, high-performing and cost-optimized AWS architectures' },
+  'AWS Academy Graduate – Cloud Foundations': { img: 'https://images.credly.com/images/e3541a0c-dd4a-4820-8052-5001006efc85/blob', when: 'Mar 2025', area: 'Training credential · AWS cloud concepts, core services, architecture, pricing and support' },
   'AWS Security Specialty': { tile: { top: 'AWS', main: 'SCS', bg: '#1B2433' }, area: 'Studying now: AWS security services and design' },
 }
 
