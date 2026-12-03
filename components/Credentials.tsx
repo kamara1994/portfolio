@@ -3,7 +3,6 @@ import { useRef, useState } from 'react'
 import { certs } from '@/data'
 import { projects } from '@/data/projects'
 import CredentialDetails from './CredentialDetails'
-import CredConstellation from './CredConstellation'
 import { useCredFX } from './CredFX'
 
 const SHORT: Record<string, string> = {
@@ -67,8 +66,6 @@ export default function Credentials() {
   useCredFX(gridRef)
   const sorted = [...certs].sort((a, b) => rank(a.name) - rank(b.name))
   const newest = [...certs].filter((c) => c.status === 'earned').sort((a, b) => dateKey(b.date || META[b.name]?.when) - dateKey(a.date || META[a.name]?.when))[0]?.name
-  const relatedOf = (name: string) => (DETAIL[name]?.projectIds ?? []).flatMap((id) => { const p = projects.find((p) => p.id === id && p.placement); return p ? [{ id: p.id, title: p.title }] : [] })
-  const stars = sorted.filter((c) => c.status === 'earned' && DETAIL[c.name]).map((c) => ({ id: DETAIL[c.name].id, label: c.name, short: SHORT[c.name] || c.name, projects: relatedOf(c.name), isNew: c.name === newest }))
   const hidden = [...sorted.slice(PHONE_FIRST).map(c => c.name.replace(/ \(.*\)$/, '')), 'B.S. Cybersecurity']
   return (
     <section id="credentials" className="lazy-section border-t border-line">
@@ -91,7 +88,6 @@ export default function Credentials() {
           Earned certifications, each with a way to verify it. Tap a name for its skills and projects.
         </p>
 
-        <CredConstellation stars={stars} />
         <ul ref={gridRef} className="cred-grid mt-8" data-all={all}>
           {sorted.map((c, i) => {
             const m = META[c.name] ?? { area: '' }
