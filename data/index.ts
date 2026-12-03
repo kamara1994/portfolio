@@ -51,6 +51,7 @@ export const certs: Cert[] = [
     name: 'AWS Certified Solutions Architect – Associate',
     issuer: 'Amazon Web Services',
     status: 'earned',
+    credlyUrl: 'https://www.credly.com/badges/96bf2848-ad28-4122-a6c7-86a8a698cf6b/public_url',
     date: 'December 2, 2026',
     credlyUrl: 'https://www.credly.com/badges/96bf2848-ad28-4122-a6c7-86a8a698cf6b/public_url',
     expires: 'December 2029',
