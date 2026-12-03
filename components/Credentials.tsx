@@ -1,8 +1,23 @@
 'use client'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { certs } from '@/data'
 import { projects } from '@/data/projects'
 import CredentialDetails from './CredentialDetails'
+import CredConstellation from './CredConstellation'
+import { useCredFX } from './CredFX'
+
+const SHORT: Record<string, string> = {
+  'Security+': 'Security+', CCNA: 'CCNA', 'Practical SOC Analyst Associate (PSAA)': 'TCM PSAA', 'PenTest+': 'PenTest+',
+  'Network Vulnerability Assessment Professional (CNVP)': 'CNVP', 'AWS Certified Solutions Architect – Associate': 'AWS SAA',
+  'AWS Academy Graduate – Cloud Foundations': 'AWS Academy', 'AWS Security Specialty': 'AWS SCS',
+}
+const MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec']
+/** Rough sort key from "December 2, 2026", "Mar 2026" etc. */
+const dateKey = (d?: string) => {
+  if (!d) return 0
+  const y = Number(d.match(/(20\d\d)/)?.[1] || 0), m = MONTHS.findIndex((x) => d.toLowerCase().includes(x))
+  return y * 100 + (m + 1)
+}
 
 // Individual verification URLs must identify this holder, not just the certification program.
 // The PenTest+ reference is listed on the holder's public LinkedIn profile.
@@ -48,7 +63,12 @@ const PHONE_FIRST = 3
 
 export default function Credentials() {
   const [all, setAll] = useState(false)
+  const gridRef = useRef<HTMLUListElement>(null)
+  useCredFX(gridRef)
   const sorted = [...certs].sort((a, b) => rank(a.name) - rank(b.name))
+  const newest = [...certs].filter((c) => c.status === 'earned').sort((a, b) => dateKey(b.date || META[b.name]?.when) - dateKey(a.date || META[a.name]?.when))[0]?.name
+  const relatedOf = (name: string) => (DETAIL[name]?.projectIds ?? []).flatMap((id) => { const p = projects.find((p) => p.id === id && p.placement); return p ? [{ id: p.id, title: p.title }] : [] })
+  const stars = sorted.filter((c) => c.status === 'earned' && DETAIL[c.name]).map((c) => ({ id: DETAIL[c.name].id, label: c.name, short: SHORT[c.name] || c.name, projects: relatedOf(c.name), isNew: c.name === newest }))
   const hidden = [...sorted.slice(PHONE_FIRST).map(c => c.name.replace(/ \(.*\)$/, '')), 'B.S. Cybersecurity']
   return (
     <section id="credentials" className="lazy-section border-t border-line">
@@ -71,7 +91,8 @@ export default function Credentials() {
           Earned certifications, each with a way to verify it. Tap a name for its skills and projects.
         </p>
 
-        <ul className="cred-grid mt-8" data-all={all}>
+        <CredConstellation stars={stars} />
+        <ul ref={gridRef} className="cred-grid mt-8" data-all={all}>
           {sorted.map((c, i) => {
             const m = META[c.name] ?? { area: '' }
             const earned = c.status === 'earned'
@@ -79,7 +100,25 @@ export default function Credentials() {
             const directUrl = publicCredential(c)
             const related = d ? d.projectIds.flatMap(id => { const p = projects.find(p => p.id === id && p.placement); return p ? [{ id: p.id, title: p.title }] : [] }) : []
             return (
-              <li key={c.name} id={d?.id} className={`cred-card ${earned ? '' : 'is-progress'}${c.name === 'CCNA' ? ' cred-ccna' : ''}${i >= PHONE_FIRST ? ' cred-more' : ''}`}>
+              <li key={c.name} id={d?.id} className={`cred-card ${earned ? '' : 'is-progress'}${c.name === 'CCNA' ? ' cred-ccna' : ''}${i >= PHONE_FIRST ? ' cred-more' : ''}${c.name === newest ? ' cx-new' : ''}`}>
+                <span className="cx-sheen" aria-hidden="true" />
+                {c.name === newest && <span className="cx-new-tag">✦ New</span>}
+                {earned && <span className="cx-seal" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" /><circle cx="60" cy="60" r="44" /><path d="M42 55l12 12 25-27" /><text x="60" y="88" textAnchor="middle">VERIFIED</text></svg></span>}
+                {d && <button type="button" className="cx-flip-btn" aria-pressed="false" aria-label={'Flip card: skills and projects for ' + c.name} title="Flip card">↻</button>}
+                {d && (
+                  <div className="cx-back">
+                    <p className="cx-back-title">{SHORT[c.name] || c.name}</p>
+                    <p className="cx-back-meta">{c.issuer}{(c.date || m.when) ? ` · ${earned ? 'Earned' : 'Target'} ${c.date || m.when}` : ''}{c.expires ? ` · Valid to ${c.expires}` : ''}</p>
+                    <p className="cx-back-label">Skills it proves</p>
+                    <ul className="cx-chips">{d.skills.map((k) => <li key={k}>{k}</li>)}</ul>
+                    {!!related.length && <><p className="cx-back-label">Used in</p>
+                    <ul className="cx-projects">{related.map((p) => <li key={p.id}><a href={`/projects/${p.id}`}>{p.title} →</a></li>)}</ul></>}
+                    <div className="cx-back-actions">
+                      {earned && directUrl ? <a href={directUrl} target="_blank" rel="noopener noreferrer" className="tap cred-verify cx-verify">Verify ↗</a> : earned ? <span className="cx-back-note">Verification on request</span> : <span className="cred-status">⏳ In progress</span>}
+                      <span className="cx-back-hint">Tap to flip back</span>
+                    </div>
+                  </div>
+                )}
                 <div className="cred-art" aria-hidden="true">
                   {m.img ? (
                     // eslint-disable-next-line @next/next/no-img-element
