@@ -25,6 +25,9 @@ const META: Record<string, { img?: string; tile?: { top: string; main: string; b
   'AWS Academy Graduate – Cloud Foundations': { img: '/certs/aws-cloud-foundations.svg', when: 'Mar 2025', area: 'Training credential · AWS cloud concepts, core services, architecture, pricing and support' },
   'CompTIA Linux+': { img: '/certs/linux-plus.png', when: 'Dec 2026', area: 'Linux administration, security, automation, and troubleshooting' },
   'AWS Certified Security – Specialty': { img: '/certs/aws-security-specialty.png', when: 'Dec 2026', area: 'AWS identity, data protection, logging, and infrastructure security' },
+  "IS-100.c: Introduction to the Incident Command System, ICS-100": { tile: { top: "FEMA", main: "ICS-100", bg: "#1B2433" }, when: "Oct 2026", area: "Incident Command System roles, structure, and responsibilities" },
+  "IS-700.b: An Introduction to the National Incident Management System (NIMS)": { tile: { top: "FEMA", main: "IS-700", bg: "#1B2433" }, when: "Oct 2026", area: "National Incident Management System terminology and coordination" },
+  "Career Success Certificate": { tile: { top: "BYU–Idaho", main: "Career", bg: "#1B2433" }, when: "Feb 2025", area: "Career preparation and professional development" },
 }
 
 
@@ -39,6 +42,9 @@ const DETAIL: Record<string, { id: string; skills: string[]; projectIds: string[
   'AWS Academy Graduate – Cloud Foundations': { id: 'credential-aws-cloud-foundations', skills: ['AWS cloud fundamentals','Core AWS services','Cloud architecture','AWS pricing and support'], projectIds: ['cloud-cafe-architecture','aws-vpc-peering'] },
   'CompTIA Linux+': { id: 'credential-linux-plus', skills: ['Linux administration', 'Permissions', 'Shell scripting', 'Troubleshooting'], projectIds: ['cyber375-endpoint'] },
   'AWS Certified Security – Specialty': { id: 'credential-aws-security', skills: ['IAM','Cloud logging','Network security','Data protection'], projectIds: ['aws-iam-security','aws-vpc-peering','cloud-cafe-architecture'] },
+  "IS-100.c: Introduction to the Incident Command System, ICS-100": { id: "credential-fema-ics-100", skills: ["Incident Command System", "Incident coordination"], projectIds: [] },
+  "IS-700.b: An Introduction to the National Incident Management System (NIMS)": { id: "credential-fema-nims-700", skills: ["National Incident Management System", "Emergency management"], projectIds: [] },
+  "Career Success Certificate": { id: "credential-career-success", skills: ["Career readiness", "Professional development"], projectIds: [] },
 }
 const publicCredential = (c: typeof certs[number]) => c.credlyUrl || (c.name === 'Practical SOC Analyst Associate (PSAA)' ? VERIFY[c.name].href : undefined)
 
@@ -66,7 +72,7 @@ export default function Credentials() {
       <div className="wrap py-16 md:py-24">
         <h2 className="font-display text-[clamp(36px,4vw,56px)] font-bold uppercase leading-none">Creden<span className="title-accent">tials</span></h2>
         <p className="mt-4 max-w-[56ch] text-[17px] leading-relaxed text-smoke">
-          Earned certifications, each with a way to verify it. Tap a name for its skills and projects.
+          Certifications and completed training. Select a credential for details or verification.
         </p>
 
         <ul className="cred-grid mt-8">

@@ -78,6 +78,25 @@ export const certs: Cert[] = [
     expires: 'December 12, 2029',
     credlyUrl: 'https://www.credly.com/badges/1be97a6f-2cae-441a-b2d9-290cd746a338/public_url',
   },
+  {
+    name: "IS-100.c: Introduction to the Incident Command System, ICS-100",
+    issuer: "FEMA",
+    status: 'earned',
+    date: "October 2026",
+  },
+  {
+    name: "IS-700.b: An Introduction to the National Incident Management System (NIMS)",
+    issuer: "FEMA",
+    status: 'earned',
+    date: "October 2026",
+  },
+  {
+    name: "Career Success Certificate",
+    issuer: "BYU–Idaho Career Center",
+    status: 'earned',
+    date: "February 2025",
+    expires: "February 2030",
+  },
 ]
 
 export interface SkillGroup {
