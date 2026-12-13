@@ -28,6 +28,8 @@ const MILESTONES: Milestone[] = [
     desc: 'AI-assisted SOC automation, an AWS defense lab deployed with Terraform, a PyTorch threat classifier, and PWEZA, a voice-first portfolio agent.' },
   { when: 'Dec 2026', tag: 'Certification', title: 'AWS Solutions Architect – Associate', sub: 'Cloud architecture', color: '#FF9900', icon: '☁️',
     desc: 'Designing secure, resilient, high-performing and cost-optimized architectures on AWS.' },
+  { when: 'Dec 2026', tag: 'Certification', title: 'AWS Security – Specialty and CompTIA Linux+', sub: 'Cloud security and Linux administration', color: '#FF9900', icon: '🛡️',
+    desc: 'Earned both credentials in December 2026.' },
   { when: 'Dec 2026', tag: 'Now', title: 'B.S. Cybersecurity', sub: 'Graduating from BYU-Idaho', color: '#4BE3C8', icon: '🚀', now: true,
     desc: 'Based in Rexburg, Idaho, open to relocation, and available for SOC Analyst, Security Engineer, Cloud Security, and IT roles.' },
 ]

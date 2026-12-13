@@ -228,7 +228,7 @@ const TOPICS: { keys: string[]; reply: () => PwezaReply }[] = [
 
 function fitReply(t: string): PwezaReply {
   if (has(t, ['cloud', 'aws'])) return {
-    text: 'For cloud security, the evidence is FORTRESS v2: a Terraform-deployed AWS lab where he verified log ingestion, a CloudWatch alarm, and SNS alerting end to end. He is AWS Certified Solutions Architect – Associate (December 2026), and his AWS Security Specialty is in progress.',
+    text: 'For cloud security, the evidence is FORTRESS v2: a Terraform-deployed AWS lab where he verified log ingestion, a CloudWatch alarm, and SNS alerting end to end. He is AWS Certified Solutions Architect – Associate (December 2026), and he earned AWS Certified Security – Specialty in December 2026.',
     links: [projectLink('fortress-v2'), LINKS.credentials],
   }
   if (has(t, ['soc', 'analyst', 'blue team', 'detection'])) return {

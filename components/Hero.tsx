@@ -81,7 +81,7 @@ function PhoneHero() {
         </div>
         <p className="now-line mt-5">
           <span className="now-tag">Now</span>
-          Just earned AWS Solutions Architect – Associate. Final semester, now preparing for AWS Security Specialty.
+          AWS Certified Security – Specialty and Solutions Architect – Associate. Recently earned CompTIA Linux+.
         </p>
       </div>
     </div>
@@ -144,7 +144,7 @@ export default function Hero() {
             <p className="mt-3 text-[15px] text-smoke">B.S. Cybersecurity, BYU-Idaho, graduating December 2026</p>
             <p className="now-line mt-4">
               <span className="now-tag">Now</span>
-              Just earned AWS Solutions Architect – Associate. Final semester, now preparing for AWS Security Specialty.
+              AWS Certified Security – Specialty and Solutions Architect – Associate. Recently earned CompTIA Linux+.
             </p>
           </div>
 

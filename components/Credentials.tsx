@@ -1,5 +1,4 @@
 'use client'
-import { useState } from 'react'
 import { certs } from '@/data'
 import { projects } from '@/data/projects'
 import CredentialDetails from './CredentialDetails'
@@ -24,7 +23,8 @@ const META: Record<string, { img?: string; tile?: { top: string; main: string; b
   'Network Vulnerability Assessment Professional (CNVP)': { img: '/certs/cnvp.png', when: 'Mar 2026', area: 'Stackable credential · Security+ and PenTest+ · Vulnerability assessment and penetration testing' },
   'AWS Certified Solutions Architect – Associate': { img: '/certs/aws-saa.svg', when: 'Dec 2026', area: 'Resilient, secure, high-performing and cost-optimized AWS architectures' },
   'AWS Academy Graduate – Cloud Foundations': { img: '/certs/aws-cloud-foundations.svg', when: 'Mar 2025', area: 'Training credential · AWS cloud concepts, core services, architecture, pricing and support' },
-  'AWS Security Specialty': { tile: { top: 'AWS', main: 'SCS', bg: '#1B2433' }, area: 'Studying now: AWS security services and design' },
+  'CompTIA Linux+': { img: '/certs/linux-plus.png', when: 'Dec 2026', area: 'Linux administration, security, automation, and troubleshooting' },
+  'AWS Certified Security – Specialty': { img: '/certs/aws-security-specialty.png', when: 'Dec 2026', area: 'AWS identity, data protection, logging, and infrastructure security' },
 }
 
 
@@ -37,19 +37,17 @@ const DETAIL: Record<string, { id: string; skills: string[]; projectIds: string[
   'Network Vulnerability Assessment Professional (CNVP)': { id: 'credential-cnvp', skills: ['Network security','Vulnerability assessment','Reconnaissance','Risk management','Penetration testing'], projectIds: ['cyber375-vuln-assess','cyber375-network-threat'] },
   'AWS Certified Solutions Architect – Associate': { id: 'credential-aws-saa', skills: ['Secure architecture design','VPC networking','IAM','High availability','Cost optimization'], projectIds: ['fortress-v2','cloud-cafe-architecture','aws-vpc-peering'] },
   'AWS Academy Graduate – Cloud Foundations': { id: 'credential-aws-cloud-foundations', skills: ['AWS cloud fundamentals','Core AWS services','Cloud architecture','AWS pricing and support'], projectIds: ['cloud-cafe-architecture','aws-vpc-peering'] },
-  'AWS Security Specialty': { id: 'credential-aws-security', skills: ['IAM','Cloud logging','Network security','Data protection'], projectIds: ['aws-iam-security','aws-vpc-peering','cloud-cafe-architecture'] },
+  'CompTIA Linux+': { id: 'credential-linux-plus', skills: ['Linux administration', 'Permissions', 'Shell scripting', 'Troubleshooting'], projectIds: ['cyber375-endpoint'] },
+  'AWS Certified Security – Specialty': { id: 'credential-aws-security', skills: ['IAM','Cloud logging','Network security','Data protection'], projectIds: ['aws-iam-security','aws-vpc-peering','cloud-cafe-architecture'] },
 }
 const publicCredential = (c: typeof certs[number]) => c.credlyUrl || (c.name === 'Practical SOC Analyst Associate (PSAA)' ? VERIFY[c.name].href : undefined)
 
 // Strongest first for SOC, security and cloud roles
-const ORDER = ['Security+', 'Practical SOC Analyst Associate (PSAA)', 'CCNA', 'PenTest+', 'AWS Certified Solutions Architect – Associate', 'Network Vulnerability Assessment Professional (CNVP)', 'AWS Academy Graduate – Cloud Foundations', 'AWS Security Specialty']
+const ORDER = ['AWS Certified Security – Specialty', 'CompTIA Linux+', 'Security+', 'Practical SOC Analyst Associate (PSAA)', 'CCNA', 'PenTest+', 'AWS Certified Solutions Architect – Associate', 'Network Vulnerability Assessment Professional (CNVP)', 'AWS Academy Graduate – Cloud Foundations']
 const rank = (n: string) => { const i = ORDER.indexOf(n); return i === -1 ? 99 : i }
-const PHONE_FIRST = 3
 
 export default function Credentials() {
-  const [all, setAll] = useState(false)
   const sorted = [...certs].sort((a, b) => rank(a.name) - rank(b.name))
-  const hidden = [...sorted.slice(PHONE_FIRST).map(c => c.name.replace(/ \(.*\)$/, '')), 'B.S. Cybersecurity']
   return (
     <section id="credentials" className="lazy-section border-t border-line">
       {/* Preserve the original badge colors while making its dark ink legible on a dark card. */}
@@ -71,15 +69,15 @@ export default function Credentials() {
           Earned certifications, each with a way to verify it. Tap a name for its skills and projects.
         </p>
 
-        <ul className="cred-grid mt-8" data-all={all}>
-          {sorted.map((c, i) => {
+        <ul className="cred-grid mt-8">
+          {sorted.map(c => {
             const m = META[c.name] ?? { area: '' }
             const earned = c.status === 'earned'
             const d = DETAIL[c.name]
             const directUrl = publicCredential(c)
             const related = d ? d.projectIds.flatMap(id => { const p = projects.find(p => p.id === id && p.placement); return p ? [{ id: p.id, title: p.title }] : [] }) : []
             return (
-              <li key={c.name} id={d?.id} className={`cred-card ${earned ? '' : 'is-progress'}${c.name === 'CCNA' ? ' cred-ccna' : ''}${i >= PHONE_FIRST ? ' cred-more' : ''}`}>
+              <li key={c.name} id={d?.id} className={`cred-card ${earned ? '' : 'is-progress'}${c.name === 'CCNA' ? ' cred-ccna' : ''}`}>
                 <div className="cred-art" aria-hidden="true">
                   {m.img ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -107,7 +105,7 @@ export default function Credentials() {
               </li>
             )
           })}
-          <li id="credential-degree" className="cred-card cred-degree cred-more">
+          <li id="credential-degree" className="cred-card cred-degree">
             <div className="cred-art cred-campus" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="cred-campus-logo" src="/certs/byui-logo.svg" alt="" width={177} height={105} loading="eager" decoding="async" />
@@ -120,15 +118,6 @@ export default function Credentials() {
             <div className="cred-actions"><span className="cred-status">📅 Final semester</span></div>
           </li>
         </ul>
-        {!all && (
-          <div className="cred-more-row">
-            <button type="button" className="more-toggle" aria-expanded={false} onClick={() => setAll(true)}>
-              <span>Show all credentials</span>
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="more-caret"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </button>
-            <p className="more-teaser">Also: {hidden.join(' · ')}</p>
-          </div>
-        )}
         <p className="cred-footer">
           <a href="https://www.credly.com/users/joseph-allan-kamara" target="_blank" rel="noopener noreferrer">View all on Credly ↗</a>
           <span aria-hidden="true">·</span>

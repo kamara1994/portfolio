@@ -63,9 +63,20 @@ export const certs: Cert[] = [
     credlyUrl: 'https://www.credly.com/badges/dc685948-b584-4701-8738-8f12ca19c017/public_url',
   },
   {
-    name: 'AWS Security Specialty',
+    name: 'AWS Certified Security – Specialty',
     issuer: 'Amazon Web Services',
-    status: 'progress',
+    status: 'earned',
+    date: 'December 13, 2026',
+    expires: 'December 13, 2029',
+    credlyUrl: 'https://www.credly.com/badges/2e53bd8a-d83a-4380-95b9-a4c9f070846f',
+  },
+  {
+    name: 'CompTIA Linux+',
+    issuer: 'CompTIA',
+    status: 'earned',
+    date: 'December 12, 2026',
+    expires: 'December 12, 2029',
+    credlyUrl: 'https://www.credly.com/badges/1be97a6f-2cae-441a-b2d9-290cd746a338/public_url',
   },
 ]
 
