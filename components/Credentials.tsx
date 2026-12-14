@@ -9,7 +9,7 @@ import CredentialDetails from './CredentialDetails'
 const VERIFY: Record<string, { href: string; label: string; title: string }> = {
   'Practical SOC Analyst Associate (PSAA)': { href: 'https://certified.tcm-sec.com/bfad6249-bde8-4872-a49d-e7391482f93e', label: 'Verify', title: 'Open individual TCM Security credential on Accredible' },
   'Security+': { href: 'https://cp.certmetrics.com/CompTIA/en/public/verify/credential', label: 'Issuer lookup', title: 'Open CompTIA credential verification (individual verification code required)' },
-  'Career Success Certificate': { href: 'https://courses.byui.edu/AcademicSupport/cc/certificates/JosephAllanKamara%28B%29.pdf', label: 'Verify', title: 'Open BYU–Idaho Career Success certificate (PDF)' },
+  'Career Success Certificate – Bronze': { href: 'https://courses.byui.edu/AcademicSupport/cc/certificates/JosephAllanKamara%28B%29.pdf', label: 'Verify', title: 'Open BYU–Idaho Career Success certificate (PDF)' },
   "IS-100.c: Introduction to the Incident Command System, ICS-100": { href: 'https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-100.c&lang=en', label: 'Course info', title: 'Open FEMA IS-100.c course overview' },
   "IS-700.b: An Introduction to the National Incident Management System (NIMS)": { href: 'https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-700.b&lang=en', label: 'Course info', title: 'Open FEMA IS-700.b course overview' },
   CCNA: { href: 'https://cp.certmetrics.com/cisco/en/public/verify/credential', label: 'Issuer lookup', title: 'Open Cisco credential verification (individual verification code required)' },
@@ -45,7 +45,7 @@ const META: Record<string, { img: string; when?: string; area: string }> = {
   'AWS Certified Security – Specialty': { img: '/certs/aws-security-specialty.png', when: 'Dec 2026', area: 'AWS identity, data protection, logging, and infrastructure security' },
   "IS-100.c: Introduction to the Incident Command System, ICS-100": { img: icsArt, when: "Oct 2026", area: "Incident Command System roles, structure, and responsibilities" },
   "IS-700.b: An Introduction to the National Incident Management System (NIMS)": { img: nimsArt, when: "Oct 2026", area: "National Incident Management System terminology and coordination" },
-  "Career Success Certificate": { img: '/certs/byui-logo.svg', when: "Feb 2025", area: "Career preparation and professional development" },
+  "Career Success Certificate – Bronze": { img: '/certs/career-success.png', when: "Feb 2025", area: "Career preparation and professional development" },
 }
 
 
@@ -62,7 +62,7 @@ const DETAIL: Record<string, { id: string; skills: string[]; projectIds: string[
   'AWS Certified Security – Specialty': { id: 'credential-aws-security', skills: ['IAM','Cloud logging','Network security','Data protection'], projectIds: ['aws-iam-security','aws-vpc-peering','cloud-cafe-architecture'] },
   "IS-100.c: Introduction to the Incident Command System, ICS-100": { id: "credential-fema-ics-100", skills: ["Incident Command System", "Incident coordination"], projectIds: [] },
   "IS-700.b: An Introduction to the National Incident Management System (NIMS)": { id: "credential-fema-nims-700", skills: ["National Incident Management System", "Emergency management"], projectIds: [] },
-  "Career Success Certificate": { id: "credential-career-success", skills: ["Career readiness", "Professional development"], projectIds: [] },
+  "Career Success Certificate – Bronze": { id: "credential-career-success", skills: ["Career readiness", "Professional development"], projectIds: [] },
 }
 const publicCredential = (c: typeof certs[number]) => c.credlyUrl || (VERIFY[c.name]?.label === 'Verify' ? VERIFY[c.name].href : undefined)
 
@@ -106,7 +106,7 @@ export default function Credentials() {
                 <div className="cred-art">
                   <a href={imageLink} target="_blank" rel="noopener noreferrer" style={{ pointerEvents: 'auto', display: 'block' }} aria-label={(directUrl ? 'Open credential' : VERIFY[c.name]?.label) + ' — ' + c.name}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={m.img} alt="" width={240} height={240} decoding="async" />
+                    <img src={m.img} alt="" width={240} height={d?.id === 'credential-career-success' ? 185 : 240} decoding="async" />
                   </a>
                 </div>
                 <div className="cred-heading">

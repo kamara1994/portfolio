@@ -91,7 +91,7 @@ export const certs: Cert[] = [
     date: "October 2026",
   },
   {
-    name: "Career Success Certificate",
+    name: "Career Success Certificate – Bronze",
     issuer: "BYU–Idaho Career Center",
     status: 'earned',
     date: "February 2025",
