@@ -1403,12 +1403,29 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 #credentials .cred-card .cred-art,#credentials .cred-card .cred-art:not(.cred-campus){grid-row:1 / span 3!important;height:auto!important;min-height:0!important;align-self:center}
 #credentials .cred-heading > p:last-child{margin-top:4px!important}
 @media (pointer:coarse){#credentials .cred-heading .cred-detail-trigger{min-height:0!important;padding-block:10px;margin-block:-10px}}
-/* Credentials on phone: top 3, the rest behind Show all credentials */
-.cred-more-row{display:none}
-@media (max-width:639px){
-  #credentials .cred-grid[data-all="false"] .cred-more{display:none!important}
-  .cred-more-row{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:16px;text-align:center}
+#credentials .cred-dropdown {
+  margin-top: 16px;
 }
+#credentials .cred-dropdown summary {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  margin-inline: auto;
+  padding-inline: 14px;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+#credentials .cred-dropdown summary::-webkit-details-marker { display: none; }
+#credentials .cred-dropdown summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+#credentials .cred-dropdown-open,
+#credentials .cred-dropdown[open] .cred-dropdown-closed { display: none; }
+#credentials .cred-dropdown[open] .cred-dropdown-open { display: inline; }
+#credentials .cred-dropdown[open] summary svg { transform: rotate(180deg); }
 /* Phone footer: four glass circles in one row, small label under each */
 @media (max-width:639px){
   .foot-links{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:8px!important;justify-items:center}

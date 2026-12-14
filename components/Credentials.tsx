@@ -70,8 +70,43 @@ const publicCredential = (c: typeof certs[number]) => c.credlyUrl || (VERIFY[c.n
 const ORDER = ['AWS Certified Security – Specialty', 'CompTIA Linux+', 'Security+', 'Practical SOC Analyst Associate (PSAA)', 'CCNA', 'PenTest+', 'AWS Certified Solutions Architect – Associate', 'Network Vulnerability Assessment Professional (CNVP)', 'AWS Academy Graduate – Cloud Foundations']
 const rank = (n: string) => { const i = ORDER.indexOf(n); return i === -1 ? 99 : i }
 
+const VISIBLE_CREDENTIAL_COUNT = 3
+
+function renderCredential(c: typeof certs[number]) {
+  const m = META[c.name]
+  const earned = c.status === 'earned'
+  const d = DETAIL[c.name]
+  const directUrl = publicCredential(c)
+  const imageLink = directUrl || VERIFY[c.name]?.href
+  const related = d ? d.projectIds.flatMap(id => { const p = projects.find(p => p.id === id && p.placement); return p ? [{ id: p.id, title: p.title }] : [] }) : []
+  return (
+    <li key={c.name} id={d?.id} className={`cred-card ${earned ? '' : 'is-progress'}${c.name === 'CCNA' ? ' cred-ccna' : ''}`}>
+      <div className="cred-art">
+        <a href={imageLink} target="_blank" rel="noopener noreferrer" style={{ pointerEvents: 'auto', display: 'block' }} aria-label={(directUrl ? 'Open credential' : VERIFY[c.name]?.label) + ' — ' + c.name}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={m.img} alt="" width={240} height={d?.id === 'credential-career-success' ? 185 : 240} decoding="async" />
+        </a>
+      </div>
+      <div className="cred-heading">
+        <div className="cred-title text-[18px] font-semibold leading-snug text-snow">{d ? <CredentialDetails item={{ id: d.id, name: c.name, issuer: c.issuer, image: m.img, issued: c.date || m.when, earned, directUrl, lookupUrl: earned && !directUrl ? VERIFY[c.name]?.href : undefined, requestUrl: earned && !directUrl ? requestProof(c.name) : undefined, skills: d.skills, projects: related, stackable: c.stackable }} /> : c.name}</div>
+        <p className="mt-1 text-[14.5px] text-smoke">{c.issuer}{m.when ? ` · ${m.when}` : ''}{c.expires ? ` · Expires ${c.expires.replace('March', 'Mar')}` : ''}</p>
+      </div>
+      <p className="cred-description mt-4 text-[14.5px] leading-relaxed text-snow/75">{m.area}</p>
+      <div className="cred-actions flex items-center justify-between gap-3">
+        {!earned && <span className="cred-status">⏳ In progress</span>}
+        {earned && (c.credlyUrl || VERIFY[c.name] ? (
+          <a href={c.credlyUrl || VERIFY[c.name].href} target="_blank" rel="noopener noreferrer" className="tap cred-verify ml-auto" title={c.credlyUrl ? 'Open individual issuer-backed credential on Credly' : VERIFY[c.name].title} aria-label={(c.credlyUrl ? 'Verify' : VERIFY[c.name].label) + ' — ' + c.name}>{c.credlyUrl ? 'Verify' : VERIFY[c.name].label} ↗</a>
+        ) : (
+          <a href={requestProof(c.name)} className="tap cred-verify ml-auto" aria-label={'Request individual verification link for ' + c.name}>Request proof ↗</a>
+        ))}
+      </div>
+    </li>
+  )
+}
+
 export default function Credentials() {
   const sorted = [...certs].sort((a, b) => rank(a.name) - rank(b.name))
+  const additionalCredentials = sorted.slice(VISIBLE_CREDENTIAL_COUNT)
   return (
     <section id="credentials" className="lazy-section border-t border-line">
       {/* Preserve the original badge colors while making its dark ink legible on a dark card. */}
@@ -94,37 +129,23 @@ export default function Credentials() {
         </p>
 
         <ul className="cred-grid mt-8">
-          {sorted.map(c => {
-            const m = META[c.name]
-            const earned = c.status === 'earned'
-            const d = DETAIL[c.name]
-            const directUrl = publicCredential(c)
-            const imageLink = directUrl || VERIFY[c.name]?.href
-            const related = d ? d.projectIds.flatMap(id => { const p = projects.find(p => p.id === id && p.placement); return p ? [{ id: p.id, title: p.title }] : [] }) : []
-            return (
-              <li key={c.name} id={d?.id} className={`cred-card ${earned ? '' : 'is-progress'}${c.name === 'CCNA' ? ' cred-ccna' : ''}`}>
-                <div className="cred-art">
-                  <a href={imageLink} target="_blank" rel="noopener noreferrer" style={{ pointerEvents: 'auto', display: 'block' }} aria-label={(directUrl ? 'Open credential' : VERIFY[c.name]?.label) + ' — ' + c.name}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={m.img} alt="" width={240} height={d?.id === 'credential-career-success' ? 185 : 240} decoding="async" />
-                  </a>
-                </div>
-                <div className="cred-heading">
-                  <div className="cred-title text-[18px] font-semibold leading-snug text-snow">{d ? <CredentialDetails item={{ id: d.id, name: c.name, issuer: c.issuer, image: m.img, issued: c.date || m.when, earned, directUrl, lookupUrl: earned && !directUrl ? VERIFY[c.name]?.href : undefined, requestUrl: earned && !directUrl ? requestProof(c.name) : undefined, skills: d.skills, projects: related, stackable: c.stackable }} /> : c.name}</div>
-                  <p className="mt-1 text-[14.5px] text-smoke">{c.issuer}{m.when ? ` · ${m.when}` : ''}{c.expires ? ` · Expires ${c.expires.replace('March', 'Mar')}` : ''}</p>
-                </div>
-                <p className="cred-description mt-4 text-[14.5px] leading-relaxed text-snow/75">{m.area}</p>
-                <div className="cred-actions flex items-center justify-between gap-3">
-                  {!earned && <span className="cred-status">⏳ In progress</span>}
-                  {earned && (c.credlyUrl || VERIFY[c.name] ? (
-                    <a href={c.credlyUrl || VERIFY[c.name].href} target="_blank" rel="noopener noreferrer" className="tap cred-verify ml-auto" title={c.credlyUrl ? 'Open individual issuer-backed credential on Credly' : VERIFY[c.name].title} aria-label={(c.credlyUrl ? 'Verify' : VERIFY[c.name].label) + ' — ' + c.name}>{c.credlyUrl ? 'Verify' : VERIFY[c.name].label} ↗</a>
-                  ) : (
-                    <a href={requestProof(c.name)} className="tap cred-verify ml-auto" aria-label={'Request individual verification link for ' + c.name}>Request proof ↗</a>
-                  ))}
-                </div>
-              </li>
-            )
-          })}
+          {sorted.slice(0, VISIBLE_CREDENTIAL_COUNT).map(renderCredential)}
+        </ul>
+        {additionalCredentials.length > 0 && (
+          <details className="cred-dropdown">
+            <summary className="tap cred-verify">
+              <span className="cred-dropdown-closed">Show all credentials (+{additionalCredentials.length})</span>
+              <span className="cred-dropdown-open">Show fewer credentials</span>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </summary>
+            <ul className="cred-grid mt-4">
+              {additionalCredentials.map(renderCredential)}
+            </ul>
+          </details>
+        )}
+        <ul className="cred-grid mt-4">
           <li id="credential-degree" className="cred-card cred-degree">
             <div className="cred-art cred-campus" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
