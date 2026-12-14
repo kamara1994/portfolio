@@ -10,13 +10,30 @@ const VERIFY: Record<string, { href: string; label: string; title: string }> = {
   'Practical SOC Analyst Associate (PSAA)': { href: 'https://certified.tcm-sec.com/bfad6249-bde8-4872-a49d-e7391482f93e', label: 'Verify', title: 'Open individual TCM Security credential on Accredible' },
   'Security+': { href: 'https://cp.certmetrics.com/CompTIA/en/public/verify/credential', label: 'Issuer lookup', title: 'Open CompTIA credential verification (individual verification code required)' },
   'Career Success Certificate': { href: 'https://courses.byui.edu/AcademicSupport/cc/certificates/JosephAllanKamara%28B%29.pdf', label: 'Verify', title: 'Open BYU–Idaho Career Success certificate (PDF)' },
+  "IS-100.c: Introduction to the Incident Command System, ICS-100": { href: 'https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-100.c&lang=en', label: 'Course info', title: 'Open FEMA IS-100.c course overview' },
+  "IS-700.b: An Introduction to the National Incident Management System (NIMS)": { href: 'https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-700.b&lang=en', label: 'Course info', title: 'Open FEMA IS-700.b course overview' },
   CCNA: { href: 'https://cp.certmetrics.com/cisco/en/public/verify/credential', label: 'Issuer lookup', title: 'Open Cisco credential verification (individual verification code required)' },
   'PenTest+': { href: 'https://cp.certmetrics.com/CompTIA/en/public/verify/credential/b849fdfc86d84609affadca6e6dbe640', label: 'Verify', title: 'Open the PenTest+ credential reference published on LinkedIn' },
 }
 const requestProof = (name: string) => 'mailto:kamarajosephallan@gmail.com?subject=' + encodeURIComponent('Credential verification: ' + name) + '&body=' + encodeURIComponent('Hello, could you share the public issuer verification link for ' + name + '? Thank you.')
 
+// Course illustrations identify training topics. They are not issuer badges.
+function courseArt(code: string, paths: string) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+    <rect width="120" height="120" rx="18" fill="#f6faff"/>
+    <path d="M0 78h120v24q0 18-18 18H18Q0 120 0 102Z" fill="#155887"/>
+    <path d="M0 75h120" stroke="#bc3446" stroke-width="3"/>
+    <g fill="none" stroke="#125385" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${paths}</g>
+    <text x="60" y="105" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="20" font-weight="bold">${code}</text>
+  </svg>`
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
+}
+
+const icsArt = courseArt('IS-100.c', '<rect x="48" y="10" width="24" height="16" rx="3"/><path d="M60 26v21M24 47V36h72v11"/><rect x="14" y="47" width="20" height="15" rx="3"/><rect x="50" y="47" width="20" height="15" rx="3"/><rect x="86" y="47" width="20" height="15" rx="3"/>')
+const nimsArt = courseArt('IS-700.b', '<path d="M60 37 31 20M60 37l29-17M60 37 31 55M60 37l29 18"/><g fill="#d6ecff"><circle cx="60" cy="37" r="12"/><circle cx="31" cy="20" r="8"/><circle cx="89" cy="20" r="8"/><circle cx="31" cy="55" r="8"/><circle cx="89" cy="55" r="8"/></g>')
+
 // Badge art and the dates already shown in the journey
-const META: Record<string, { img?: string; tile?: { top: string; main: string; bg: string }; when?: string; area: string }> = {
+const META: Record<string, { img: string; when?: string; area: string }> = {
   'Security+': { img: '/certs/security-plus.webp', when: 'Mar 2025', area: 'Threats, risk, cryptography, network security' },
   CCNA: { img: '/certs/ccna.png', area: 'Routing, switching, VLANs, OSPF, SSH hardening' },
   'Practical SOC Analyst Associate (PSAA)': { img: '/certs/tcm-psaa.webp', when: 'Mar 2026', area: 'SOC operations, alert triage, incident response' },
@@ -26,9 +43,9 @@ const META: Record<string, { img?: string; tile?: { top: string; main: string; b
   'AWS Academy Graduate – Cloud Foundations': { img: '/certs/aws-cloud-foundations.svg', when: 'Mar 2025', area: 'Training credential · AWS cloud concepts, core services, architecture, pricing and support' },
   'CompTIA Linux+': { img: '/certs/linux-plus.png', when: 'Dec 2026', area: 'Linux administration, security, automation, and troubleshooting' },
   'AWS Certified Security – Specialty': { img: '/certs/aws-security-specialty.png', when: 'Dec 2026', area: 'AWS identity, data protection, logging, and infrastructure security' },
-  "IS-100.c: Introduction to the Incident Command System, ICS-100": { tile: { top: "FEMA", main: "ICS-100", bg: "#1B2433" }, when: "Oct 2026", area: "Incident Command System roles, structure, and responsibilities" },
-  "IS-700.b: An Introduction to the National Incident Management System (NIMS)": { tile: { top: "FEMA", main: "IS-700", bg: "#1B2433" }, when: "Oct 2026", area: "National Incident Management System terminology and coordination" },
-  "Career Success Certificate": { tile: { top: "BYU–Idaho", main: "Career", bg: "#1B2433" }, when: "Feb 2025", area: "Career preparation and professional development" },
+  "IS-100.c: Introduction to the Incident Command System, ICS-100": { img: icsArt, when: "Oct 2026", area: "Incident Command System roles, structure, and responsibilities" },
+  "IS-700.b: An Introduction to the National Incident Management System (NIMS)": { img: nimsArt, when: "Oct 2026", area: "National Incident Management System terminology and coordination" },
+  "Career Success Certificate": { img: '/certs/byui-logo.svg', when: "Feb 2025", area: "Career preparation and professional development" },
 }
 
 
@@ -78,23 +95,19 @@ export default function Credentials() {
 
         <ul className="cred-grid mt-8">
           {sorted.map(c => {
-            const m = META[c.name] ?? { area: '' }
+            const m = META[c.name]
             const earned = c.status === 'earned'
             const d = DETAIL[c.name]
             const directUrl = publicCredential(c)
+            const imageLink = directUrl || VERIFY[c.name]?.href
             const related = d ? d.projectIds.flatMap(id => { const p = projects.find(p => p.id === id && p.placement); return p ? [{ id: p.id, title: p.title }] : [] }) : []
             return (
               <li key={c.name} id={d?.id} className={`cred-card ${earned ? '' : 'is-progress'}${c.name === 'CCNA' ? ' cred-ccna' : ''}`}>
-                <div className="cred-art" aria-hidden="true">
-                  {m.img ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={m.img} alt="" width={240} height={240} loading="lazy" decoding="async" onError={e => { e.currentTarget.style.visibility = 'hidden' }} />
-                  ) : m.tile ? (
-                    <div className="cred-art-tile" style={{ background: m.tile.bg }}>
-                      <span>{m.tile.top}</span>
-                      <strong>{m.tile.main}</strong>
-                    </div>
-                  ) : null}
+                <div className="cred-art">
+                  <a href={imageLink} target="_blank" rel="noopener noreferrer" style={{ pointerEvents: 'auto', display: 'block' }} aria-label={(directUrl ? 'Open credential' : VERIFY[c.name]?.label) + ' — ' + c.name}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={m.img} alt="" width={240} height={240} decoding="async" />
+                  </a>
                 </div>
                 <div className="cred-heading">
                   <div className="cred-title text-[18px] font-semibold leading-snug text-snow">{d ? <CredentialDetails item={{ id: d.id, name: c.name, issuer: c.issuer, image: m.img, issued: c.date || m.when, earned, directUrl, lookupUrl: earned && !directUrl ? VERIFY[c.name]?.href : undefined, requestUrl: earned && !directUrl ? requestProof(c.name) : undefined, skills: d.skills, projects: related, stackable: c.stackable }} /> : c.name}</div>
