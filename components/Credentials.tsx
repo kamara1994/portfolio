@@ -9,6 +9,7 @@ import CredentialDetails from './CredentialDetails'
 const VERIFY: Record<string, { href: string; label: string; title: string }> = {
   'Practical SOC Analyst Associate (PSAA)': { href: 'https://certified.tcm-sec.com/bfad6249-bde8-4872-a49d-e7391482f93e', label: 'Verify', title: 'Open individual TCM Security credential on Accredible' },
   'Security+': { href: 'https://cp.certmetrics.com/CompTIA/en/public/verify/credential', label: 'Issuer lookup', title: 'Open CompTIA credential verification (individual verification code required)' },
+  'Career Success Certificate': { href: 'https://courses.byui.edu/AcademicSupport/cc/certificates/JosephAllanKamara%28B%29.pdf', label: 'Verify', title: 'Open BYU–Idaho Career Success certificate (PDF)' },
   CCNA: { href: 'https://cp.certmetrics.com/cisco/en/public/verify/credential', label: 'Issuer lookup', title: 'Open Cisco credential verification (individual verification code required)' },
   'PenTest+': { href: 'https://cp.certmetrics.com/CompTIA/en/public/verify/credential/b849fdfc86d84609affadca6e6dbe640', label: 'Verify', title: 'Open the PenTest+ credential reference published on LinkedIn' },
 }
@@ -46,7 +47,7 @@ const DETAIL: Record<string, { id: string; skills: string[]; projectIds: string[
   "IS-700.b: An Introduction to the National Incident Management System (NIMS)": { id: "credential-fema-nims-700", skills: ["National Incident Management System", "Emergency management"], projectIds: [] },
   "Career Success Certificate": { id: "credential-career-success", skills: ["Career readiness", "Professional development"], projectIds: [] },
 }
-const publicCredential = (c: typeof certs[number]) => c.credlyUrl || (c.name === 'Practical SOC Analyst Associate (PSAA)' ? VERIFY[c.name].href : undefined)
+const publicCredential = (c: typeof certs[number]) => c.credlyUrl || (VERIFY[c.name]?.label === 'Verify' ? VERIFY[c.name].href : undefined)
 
 // Strongest first for SOC, security and cloud roles
 const ORDER = ['AWS Certified Security – Specialty', 'CompTIA Linux+', 'Security+', 'Practical SOC Analyst Associate (PSAA)', 'CCNA', 'PenTest+', 'AWS Certified Solutions Architect – Associate', 'Network Vulnerability Assessment Professional (CNVP)', 'AWS Academy Graduate – Cloud Foundations']
