@@ -63,14 +63,14 @@ export default function CredentialDetails({ item }: { item: Detail }) {
         <div className="cred-detail-hero">
           {item.image && <div className={'cred-detail-image' + (item.id === 'credential-ccna' ? ' is-ccna' : '')}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={item.image} alt={item.name + ' badge artwork'} />
+            <img src={item.image} alt={item.name + ' illustration'} />
           </div>}
           <div>
             <h2 id={item.id + '-title'}>{item.name}</h2>
             <p>{item.issuer}{item.issued ? ' · ' + item.issued : ''}</p>
             <p className="cred-detail-status">{item.directUrl ? 'Public issuer credential linked' : item.earned ? 'Earned · Individual verification link not yet linked' : 'In progress'}</p>
             {item.directUrl ? <a className="cred-detail-primary" href={item.directUrl} target="_blank" rel="noopener noreferrer">View official certificate / badge ↗</a> : item.earned && <>
-              {item.lookupUrl && <a className="cred-detail-primary" href={item.lookupUrl} target="_blank" rel="noopener noreferrer">Issuer lookup ↗</a>}
+              {item.lookupUrl && <a className="cred-detail-primary" href={item.lookupUrl} target="_blank" rel="noopener noreferrer">{item.lookupUrl.startsWith('https://training.fema.gov/') ? 'FEMA course information' : 'Issuer lookup'} ↗</a>}
               {item.requestUrl && <a className="cred-detail-secondary" href={item.requestUrl}>Request individual proof</a>}
             </>}
             {item.directUrl && <p className="cred-detail-note">The original credential opens on the issuer&apos;s own page, including its available verification information.</p>}
