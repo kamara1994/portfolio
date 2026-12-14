@@ -97,6 +97,17 @@ export const certs: Cert[] = [
     date: "February 2025",
     expires: "February 2030",
   },
+  {
+    name: "Career Success Certificate – Silver",
+    issuer: "BYU–Idaho Career Center",
+    status: 'earned',
+  },
+  {
+    name: "Career Success Certificate – Gold",
+    issuer: "BYU–Idaho Career Center",
+    status: 'earned',
+    date: "December 11, 2026",
+  },
 ]
 
 export interface SkillGroup {

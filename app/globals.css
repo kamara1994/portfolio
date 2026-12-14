@@ -1520,3 +1520,55 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   opacity: 1;
   transform: none;
 }
+
+#credentials .cred-dropdown .cred-disclosure {
+  width: 100%;
+  padding: clamp(14px, 3vw, 24px);
+  gap: clamp(12px, 2.6vw, 30px);
+  border: 1px solid #385474;
+  border-radius: 18px;
+  color: #f4f8ff;
+  background: radial-gradient(ellipse at top left, #214466, transparent 69%), #101c2c;
+  transition: border-color .2s, background-color .2s;
+}
+#credentials .cred-dropdown .cred-disclosure:hover { border-color: #86c6ed; background-color: #182e45; }
+.cred-disclosure-stack { display: flex; align-items: center; padding: 0 3px; }
+.cred-disclosure-stack img {
+  padding: 3px;
+  object-fit: contain;
+  background: #172940;
+  border: 1px solid #527aa1;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px #0005;
+}
+.cred-disclosure-stack img + img { margin-left: -12px; }
+.cred-disclosure-copy { flex: 1; min-width: 0; }
+.cred-disclosure-copy strong { font-size: clamp(16px, 2.5vw, 22px); }
+.cred-disclosure-copy > span { display: block; margin-top: 3px; color: #b6cce2; font-size: 13px; }
+.cred-disclosure-arrow {
+  display: grid;
+  flex: 0 0 36px;
+  height: 36px;
+  place-items: center;
+  color: #a9dcfd;
+  border: 1px solid #4b7090;
+  border-radius: 50%;
+}
+.cred-career {
+  margin-top: 16px;
+  padding: clamp(12px, 2.4vw, 24px);
+  border: 1px solid #384451;
+  border-radius: 18px;
+  background: #131c29;
+}
+.cred-career h3 { color: #eef4ff; font-size: clamp(17px, 2.4vw, 22px); font-weight: 700; }
+#credentials .cred-card[data-career-level] { border-top: 2px solid var(--career-tier); }
+#credentials [data-career-level="bronze"] { --career-tier: #c68d62; }
+#credentials [data-career-level="silver"] { --career-tier: #bfcddc; }
+#credentials [data-career-level="gold"] { --career-tier: #e3bf65; }
+#credentials .cred-card[data-career-level] .cred-art img { transform: none; opacity: 1; border-radius: 4px; }
+@media (max-width: 540px) {
+  #credentials .cred-disclosure-stack img { width: 29px; height: 29px; border-radius: 7px; }
+  #credentials .cred-disclosure-stack img + img { margin-left: -15px; }
+  .cred-disclosure-arrow { flex-basis: 29px; height: 29px; }
+}

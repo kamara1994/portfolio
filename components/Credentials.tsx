@@ -46,6 +46,8 @@ const META: Record<string, { img: string; when?: string; area: string }> = {
   "IS-100.c: Introduction to the Incident Command System, ICS-100": { img: icsArt, when: "Oct 2026", area: "Incident Command System roles, structure, and responsibilities" },
   "IS-700.b: An Introduction to the National Incident Management System (NIMS)": { img: nimsArt, when: "Oct 2026", area: "National Incident Management System terminology and coordination" },
   "Career Success Certificate – Bronze": { img: '/certs/career-success.png', when: "Feb 2025", area: "Career preparation and professional development" },
+  "Career Success Certificate – Silver": { img: '/certs/byui-logo.svg', area: "Physical certificate earned. Digital copy available on request." },
+  "Career Success Certificate – Gold": { img: '/certs/byui-logo.svg', when: "Dec 11, 2026", area: "Physical certificate earned. Digital copy available on request." },
 }
 
 
@@ -63,6 +65,8 @@ const DETAIL: Record<string, { id: string; skills: string[]; projectIds: string[
   "IS-100.c: Introduction to the Incident Command System, ICS-100": { id: "credential-fema-ics-100", skills: ["Incident Command System", "Incident coordination"], projectIds: [] },
   "IS-700.b: An Introduction to the National Incident Management System (NIMS)": { id: "credential-fema-nims-700", skills: ["National Incident Management System", "Emergency management"], projectIds: [] },
   "Career Success Certificate – Bronze": { id: "credential-career-success", skills: ["Career readiness", "Professional development"], projectIds: [] },
+  "Career Success Certificate – Silver": { id: "credential-career-success-silver", skills: ["Career readiness", "Professional development"], projectIds: [] },
+  "Career Success Certificate – Gold": { id: "credential-career-success-gold", skills: ["Career readiness", "Professional development"], projectIds: [] },
 }
 const publicCredential = (c: typeof certs[number]) => c.credlyUrl || (VERIFY[c.name]?.label === 'Verify' ? VERIFY[c.name].href : undefined)
 
@@ -77,12 +81,13 @@ function renderCredential(c: typeof certs[number]) {
   const earned = c.status === 'earned'
   const d = DETAIL[c.name]
   const directUrl = publicCredential(c)
+  const careerLevel = c.name.startsWith('Career Success Certificate – ') ? c.name.split(' – ')[1].toLowerCase() : undefined
   const imageLink = directUrl || VERIFY[c.name]?.href
   const related = d ? d.projectIds.flatMap(id => { const p = projects.find(p => p.id === id && p.placement); return p ? [{ id: p.id, title: p.title }] : [] }) : []
   return (
-    <li key={c.name} id={d?.id} className={`cred-card ${earned ? '' : 'is-progress'}${c.name === 'CCNA' ? ' cred-ccna' : ''}`}>
+    <li key={c.name} id={d?.id} data-career-level={careerLevel} className={`cred-card ${earned ? '' : 'is-progress'}${c.name === 'CCNA' ? ' cred-ccna' : ''}`}>
       <div className="cred-art">
-        <a href={imageLink} target="_blank" rel="noopener noreferrer" style={{ pointerEvents: 'auto', display: 'block' }} aria-label={(directUrl ? 'Open credential' : VERIFY[c.name]?.label) + ' — ' + c.name}>
+        <a href={imageLink || requestProof(c.name)} target="_blank" rel="noopener noreferrer" style={{ pointerEvents: 'auto', display: 'block' }} aria-label={(directUrl ? 'Open credential' : VERIFY[c.name]?.label || 'Request proof') + ' — ' + c.name}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={m.img} alt="" width={240} height={d?.id === 'credential-career-success' ? 185 : 240} decoding="async" />
         </a>
@@ -107,6 +112,8 @@ function renderCredential(c: typeof certs[number]) {
 export default function Credentials() {
   const sorted = [...certs].sort((a, b) => rank(a.name) - rank(b.name))
   const additionalCredentials = sorted.slice(VISIBLE_CREDENTIAL_COUNT)
+  const careerCertificates = additionalCredentials.filter(c => c.name.startsWith('Career Success Certificate – '))
+  const otherCredentials = additionalCredentials.filter(c => !careerCertificates.includes(c))
   return (
     <section id="credentials" className="lazy-section border-t border-line">
       {/* Preserve the original badge colors while making its dark ink legible on a dark card. */}
@@ -133,16 +140,29 @@ export default function Credentials() {
         </ul>
         {additionalCredentials.length > 0 && (
           <details className="cred-dropdown">
-            <summary className="tap cred-verify">
-              <span className="cred-dropdown-closed">Show all credentials (+{additionalCredentials.length})</span>
-              <span className="cred-dropdown-open">Show fewer credentials</span>
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+            <summary className="tap cred-disclosure">
+              <span className="cred-disclosure-stack" aria-hidden="true">
+                {otherCredentials.slice(0, 3).map(c => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={c.name} src={META[c.name].img} alt="" width={40} height={40} />
+                ))}
+              </span>
+              <span className="cred-disclosure-copy">
+                <strong className="cred-dropdown-closed">Explore all credentials</strong>
+                <strong className="cred-dropdown-open">Show fewer credentials</strong>
+                <span>{additionalCredentials.length} additional credentials, including BYU–Idaho Career Success</span>
+              </span>
+              <span className="cred-disclosure-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+                  <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
             </summary>
-            <ul className="cred-grid mt-4">
-              {additionalCredentials.map(renderCredential)}
-            </ul>
+            <section className="cred-career" aria-labelledby="cred-career-heading">
+              <h3 id="cred-career-heading">BYU–Idaho Career Success</h3>
+              <ul className="cred-grid mt-4">{careerCertificates.map(renderCredential)}</ul>
+            </section>
+            <ul className="cred-grid mt-4">{otherCredentials.map(renderCredential)}</ul>
           </details>
         )}
         <ul className="cred-grid mt-4">
