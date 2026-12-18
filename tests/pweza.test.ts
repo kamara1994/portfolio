@@ -69,3 +69,9 @@ test('specific credentials and simulated SOC lab have grounded passages', () => 
   assert.ok(retrieve('interactive fictional SOC lab alert triage exercise').some(p => p.id === 'soc-lab'))
   assert.ok(CORPUS.some(p => p.id.startsWith('skill-') && p.text.includes('Documented project links:')))
 })
+
+test('SOC lab route is reserved and company tracking links still work', async () => {
+  const { viaSlug } = await import('../lib/alerts/slug')
+  assert.equal(viaSlug('/soc-lab'), '')
+  assert.equal(viaSlug('/deloitte'), 'deloitte')
+})
