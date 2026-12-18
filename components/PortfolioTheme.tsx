@@ -2,37 +2,27 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 
-type Mode = 'auto' | 'day' | 'night'
-const KEY = 'portfolio-hire-sky-mode'
-const valid = (mode: unknown): mode is Mode => mode === 'day' || mode === 'night' || mode === 'auto'
-const daylight = () => { const h = new Date().getHours(); return h >= 6 && h < 18 }
+type Mode = 'day' | 'night'
+const KEY = 'portfolio-theme-session'
+const valid = (mode: unknown): mode is Mode => mode === 'day' || mode === 'night'
 const ThemeContext = createContext({ day: false, toggle: () => {} })
 
 export function PortfolioTheme({ children }: { children: ReactNode }) {
-  const [mode, setMode] = useState<Mode>('auto')
-  const [autoDay, setAutoDay] = useState(false)
+  const [mode, setMode] = useState<Mode>('night')
   const [ready, setReady] = useState(false)
-  const day = mode === 'day' || (mode === 'auto' && autoDay)
+  const day = mode === 'day'
 
   useEffect(() => {
     const read = () => {
       const preview = new URLSearchParams(location.search).get('sky')
       let saved: string | null = null
-      try { saved = localStorage.getItem(KEY) } catch {}
-      setMode(valid(preview) ? preview : valid(saved) ? saved : 'auto')
-      setAutoDay(daylight())
+      try { saved = sessionStorage.getItem(KEY) } catch {}
+      setMode(valid(preview) ? preview : valid(saved) ? saved : 'night')
       setReady(true)
     }
-    const clock = () => setAutoDay(daylight())
     read()
-    const timer = window.setInterval(clock, 15000)
-    document.addEventListener('visibilitychange', clock)
-    window.addEventListener('storage', read)
     window.addEventListener('popstate', read)
     return () => {
-      window.clearInterval(timer)
-      document.removeEventListener('visibilitychange', clock)
-      window.removeEventListener('storage', read)
       window.removeEventListener('popstate', read)
     }
   }, [])
@@ -46,7 +36,7 @@ export function PortfolioTheme({ children }: { children: ReactNode }) {
   const toggle = () => {
     const next = day ? 'night' : 'day'
     setMode(next)
-    try { localStorage.setItem(KEY, next) } catch {}
+    try { sessionStorage.setItem(KEY, next) } catch {}
     const url = new URL(location.href)
     if (url.searchParams.has('sky')) {
       url.searchParams.delete('sky')
