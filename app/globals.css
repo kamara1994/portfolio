@@ -1824,15 +1824,38 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 :root[data-theme="day"] .text-slate-200 { color:#e2e8f0; }
 
 
-/* Navigation hover: two precise halves of the same word meet at its center.
-   The original label controls width and remains the accessible link name. */
-.nav-split-label { position:relative; display:inline-block; white-space:nowrap; }
+/* Navigation hover: preserve the approved two-half merge, enhanced with
+   opposing accent glints, a brief center fusion pulse, and a center-out underline. */
+.nav-split-label {
+  position:relative; display:inline-block; white-space:nowrap;
+  --split-left-glow:#77d8ff; --split-right-glow:#73f0db;
+  --split-pulse:#e5fbff; --split-halo:#73dfff;
+}
+:root[data-theme="day"] .nav-split-label {
+  --split-left-glow:#1c679d; --split-right-glow:#147a79;
+  --split-pulse:#f5faff; --split-halo:#3186b5;
+}
 .nav-split-original { display:block; }
 .nav-split-half {
   position:absolute; inset:0; display:block; opacity:0; pointer-events:none;
 }
-.nav-split-left { clip-path:inset(-5px 50% -5px -5px); }
-.nav-split-right { clip-path:inset(-5px -5px -5px 50%); }
+.nav-split-left { clip-path:inset(-5px 50% -5px -5px); --split-glow:var(--split-left-glow); }
+.nav-split-right { clip-path:inset(-5px -5px -5px 50%); --split-glow:var(--split-right-glow); }
+/* The seam pulse flashes once at the moment the text becomes whole. */
+.nav-split-label::before {
+  content:''; position:absolute; z-index:1; pointer-events:none;
+  left:50%; top:50%; width:2px; height:75%; border-radius:999px;
+  background:linear-gradient(180deg,transparent,var(--split-pulse) 50%,transparent);
+  box-shadow:0 0 8px 2px var(--split-halo);
+  opacity:0; transform:translate(-50%,-50%) scaleY(.25);
+}
+/* A fine two-tone underline radiates from the point of fusion. */
+.nav-split-label::after {
+  content:''; position:absolute; pointer-events:none; left:0; right:0; bottom:-4px;
+  height:1.5px; border-radius:999px;
+  background:linear-gradient(90deg,transparent,var(--split-left-glow) 25%,var(--split-pulse) 50%,var(--split-right-glow) 75%,transparent);
+  box-shadow:0 1px 5px var(--split-halo); transform:scaleX(0); opacity:0;
+}
 @media (prefers-reduced-motion:no-preference) {
   .nav-glass-link:is(:hover,:focus-visible) .nav-split-original { opacity:0; }
   .nav-glass-link:is(:hover,:focus-visible) .nav-split-half {
@@ -1841,16 +1864,35 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   }
   .nav-glass-link:is(:hover,:focus-visible) .nav-split-left { animation-name:nav-merge-left; }
   .nav-glass-link:is(:hover,:focus-visible) .nav-split-right { animation-name:nav-merge-right; }
+  .nav-glass-link:is(:hover,:focus-visible) .nav-split-label::before {
+    animation:nav-fusion-pulse .42s .34s ease-out both;
+  }
+  .nav-glass-link:is(:hover,:focus-visible) .nav-split-label::after {
+    animation:nav-fusion-line .46s .40s cubic-bezier(.2,.78,.2,1) both;
+  }
 }
 @keyframes nav-merge-left {
-  0% { transform:translateX(-14px); opacity:.15; filter:blur(2px); }
-  35% { opacity:1; }
-  72% { transform:translateX(-1px); filter:blur(0); }
-  100% { transform:translateX(0); opacity:1; filter:blur(0); }
+  0% { transform:translateX(-14px); opacity:.15; filter:blur(2px); text-shadow:0 0 0 transparent; }
+  35% { opacity:1; text-shadow:-2px 0 5px var(--split-glow),-6px 0 10px var(--split-glow); }
+  72% { transform:translateX(-1px); filter:blur(0); text-shadow:0 0 6px var(--split-glow); }
+  100% { transform:translateX(0); opacity:1; filter:blur(0); text-shadow:none; }
 }
 @keyframes nav-merge-right {
-  0% { transform:translateX(14px); opacity:.15; filter:blur(2px); }
+  0% { transform:translateX(14px); opacity:.15; filter:blur(2px); text-shadow:0 0 0 transparent; }
+  35% { opacity:1; text-shadow:2px 0 5px var(--split-glow),6px 0 10px var(--split-glow); }
+  72% { transform:translateX(1px); filter:blur(0); text-shadow:0 0 6px var(--split-glow); }
+  100% { transform:translateX(0); opacity:1; filter:blur(0); text-shadow:none; }
+}
+@keyframes nav-fusion-pulse {
+  0% { opacity:0; transform:translate(-50%,-50%) scaleY(.25); }
+  25% { opacity:.8; transform:translate(-50%,-50%) scaleY(1); }
+  100% { opacity:0; transform:translate(-50%,-50%) scaleY(.65); }
+}
+@keyframes nav-fusion-line {
+  0% { opacity:0; transform:scaleX(0); }
   35% { opacity:1; }
-  72% { transform:translateX(1px); filter:blur(0); }
-  100% { transform:translateX(0); opacity:1; filter:blur(0); }
+  100% { opacity:.85; transform:scaleX(1); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .nav-glass-link:is(:hover,:focus-visible) .nav-split-label::after { transform:scaleX(1); opacity:.85; }
 }
