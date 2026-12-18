@@ -4,6 +4,9 @@ import Link from 'next/link'
 import SkyShader from './SkyShader'
 
 const FLIP_EVERY_MS = 4000
+type SkyMode = 'auto' | 'day' | 'night'
+const SKY_MODE_KEY = 'portfolio-hire-sky-mode'
+const validSkyMode = (value: string | null): value is SkyMode => value === 'auto' || value === 'day' || value === 'night'
 
 // [left %, top %, size px, twinkle delay s, twinkle duration s]
 const STARS: [number, number, number, number, number][] = [
@@ -113,20 +116,43 @@ function LivingSky({ hover, day }: { hover: boolean; day: boolean }) {
 export default function FlipStatus() {
   const [flipped, setFlipped] = useState(false)
   const [paused, setPaused] = useState(false)
-  const [day, setDay] = useState(false)
+  const [autoDay, setAutoDay] = useState(false)
+  const [mode, setMode] = useState<SkyMode>('auto')
+  const day = mode === 'day' || (mode === 'auto' && autoDay)
 
   useEffect(() => {
-    const update = () => {
+    const readMode = () => {
       const preview = new URLSearchParams(window.location.search).get('sky')
-      const hour = new Date().getHours()
-      setDay(preview === 'day' || (preview !== 'night' && hour >= 6 && hour < 18))
+      let saved: string | null = null
+      try { saved = window.localStorage.getItem(SKY_MODE_KEY) } catch {}
+      setMode(validSkyMode(preview) ? preview : validSkyMode(saved) ? saved : 'auto')
     }
-    update()
-    const timer = window.setInterval(update, 15000)
-    document.addEventListener('visibilitychange', update)
-    window.addEventListener('popstate', update)
-    return () => { window.clearInterval(timer); document.removeEventListener('visibilitychange', update); window.removeEventListener('popstate', update) }
+    const updateClock = () => {
+      const hour = new Date().getHours()
+      setAutoDay(hour >= 6 && hour < 18)
+    }
+    readMode()
+    updateClock()
+    const timer = window.setInterval(updateClock, 15000)
+    document.addEventListener('visibilitychange', updateClock)
+    window.addEventListener('popstate', readMode)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', updateClock)
+      window.removeEventListener('popstate', readMode)
+    }
   }, [])
+
+  const chooseMode = (next: SkyMode) => {
+    setMode(next)
+    try { window.localStorage.setItem(SKY_MODE_KEY, next) } catch {}
+    // A preview URL should not override the visitor's explicit selection on reload.
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('sky')) {
+      url.searchParams.delete('sky')
+      window.history.replaceState(window.history.state, '', url.toString())
+    }
+  }
 
   useEffect(() => {
     if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -135,6 +161,7 @@ export default function FlipStatus() {
   }, [paused])
 
   return (
+    <div className="hire-sky-control">
     <Link
       href="/#contact"
       className={`status-pill ${day ? 'status-day' : 'status-night'}`}
@@ -152,5 +179,15 @@ export default function FlipStatus() {
         </span>
       </span>
     </Link>
+    <div className="hire-sky-switch" role="group" aria-label="Hire Me day and night mode">
+      <button type="button" className="hire-sky-option hire-sky-day" aria-label="Day mode" aria-pressed={mode === 'day'} title="Day mode" onClick={() => chooseMode('day')}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      </button>
+      <button type="button" className="hire-sky-option hire-sky-night" aria-label="Night mode" aria-pressed={mode === 'night'} title="Night mode" onClick={() => chooseMode('night')}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M20.3 15.5A9 9 0 0 1 8.5 3.7 9 9 0 1 0 20.3 15.5Z"/><path d="M17 3v4m-2-2h4"/></svg>
+      </button>
+      <button type="button" className="hire-sky-option hire-sky-auto" aria-label="Automatic mode based on local time" aria-pressed={mode === 'auto'} title="Automatic day and night" onClick={() => chooseMode('auto')}>Auto</button>
+    </div>
+    </div>
   )
 }

@@ -1707,3 +1707,36 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 .sky.sky-day .sky-moon-track { visibility:hidden; }
 #credentials .cred-card.cred-degree .degree-actions { display:flex!important; gap:10px; }
 @media(max-width:639px){.sky.sky-day > .sky-day-sun-overlay { width:18px;height:18px;left:5px; }}
+
+/* Hire Me appearance controls: separate from the original contact link and flip animation. */
+.hire-sky-control { display:flex; align-items:center; gap:9px; flex:none; }
+.hire-sky-control .status-pill { flex:none; }
+.hire-sky-switch {
+  display:flex; align-items:center; gap:2px; flex:none; border:1px solid #34465f;
+  padding:3px; border-radius:999px; background:#101a29;
+  box-shadow:inset 0 1px 0 #ffffff0c,0 4px 12px #0003;
+}
+.hire-sky-option {
+  border:1px solid transparent; display:grid; place-items:center; width:30px; height:30px;
+  border-radius:999px; color:#b0c1d6; background:transparent; cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s,box-shadow .2s;
+}
+.hire-sky-option svg { width:17px; height:17px; }
+.hire-sky-option:hover { background:#29384d; color:white; }
+.hire-sky-option:focus-visible { outline:2px solid #91d8ff; outline-offset:2px; }
+.hire-sky-day { color:#f7c76b; }
+.hire-sky-night { color:#b4cfff; }
+.hire-sky-day[aria-pressed="true"] { background:#533917; border-color:#e6ad51; color:#ffe1a1; box-shadow:0 0 8px #f5bd4d40; }
+.hire-sky-night[aria-pressed="true"] { background:#263b64; border-color:#789bdb; color:#e2edff; box-shadow:0 0 8px #7da7ff38; }
+.hire-sky-auto { width:36px; font-size:10px; letter-spacing:.01em; font-weight:600; }
+.hire-sky-auto[aria-pressed="true"] { background:#233d4e; color:#c5f0ff; border-color:#5d9bbd; }
+@media(max-width:639px) {
+  .hire-sky-control { gap:5px; }
+  .hire-sky-switch { padding:2px; gap:0; }
+  .hire-sky-option { width:29px;height:34px; }
+  .hire-sky-auto { width:32px; font-size:10px; }
+}
+@media(min-width:1024px) and (max-width:1199px) {
+  .hire-sky-control { gap:6px; }
+  .nav-glass-link { padding-inline:9px; }
+}
