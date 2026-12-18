@@ -29,6 +29,10 @@ function build(): Passage[] {
   add('certs', 'Certifications', '/#credentials',
     `Earned: ${earned.map((c) => `${c.name} (${c.issuer})`).join('; ')}. ${pending.length ? `In progress, not yet earned: ${pending.map((c) => `${c.name} (${c.issuer})`).join('; ')}.` : ''}`)
 
+  certs.forEach((c, i) => add(`credential-${i}`, c.name, '/#credentials',
+    `${c.name}, issued by ${c.issuer}. Status: ${c.status === 'earned' ? 'earned' : 'in progress, not yet earned'}.${c.date ? ' Issued: ' + c.date + '.' : ''}${c.expires ? ' Expires: ' + c.expires + '.' : ''} ${c.credlyUrl ? 'Individual public credential link is listed on the portfolio.' : 'See the credentials section for available verification or proof options.'}`))
+  add('soc-lab', 'Interactive SOC lab', '/soc-lab', 'A fictional offline analyst training exercise with three simulated alerts: unexpected sign-in, endpoint malware alert, and scheduled vulnerability scan. Visitors review evidence and choose a disposition. It uses synthetic data, not production telemetry, and does not execute containment or other real actions.')
+
   experiences.forEach((e, i) => add(`exp-${i}`, `${e.role} · ${e.company}`, '/#experience',
     `${e.role} at ${e.company} (${e.dates}). ${e.bullets.filter((b) => !UNCONFIRMED.test(b)).join(' ')}`))
 
@@ -45,6 +49,11 @@ function build(): Passage[] {
     add(`skills-${c.id}`, `Skills · ${c.title}`, '/#skills',
       `${c.title}: ${c.summary} ${c.skills.map((s) => `${s.name} — ${s.what}${s.projects?.length ? ` (used in ${s.projects.map((id) => PROJECT_NAMES[id] ?? id).join(', ')})` : ''}${s.certs?.length ? ` (cert: ${s.certs.join(', ')})` : ''}`).join('; ')}`)
   }
+  for (const c of SKILL_CATEGORIES) c.skills.forEach((s, i) => {
+    const linked = (s.projects || []).filter(id => projects.some(p => p.id === id && p.placement))
+    add(`skill-${c.id}-${i}`, `${s.name} · applied skill`, '/#skills',
+      `${s.name}: ${verified(s.what)}. ${linked.length ? 'Documented project links: ' + linked.map(id => PROJECT_NAMES[id] || id).join(', ') + '.' : 'No published implementation linked in the skills map.'} ${s.certs?.length ? 'Related credential coverage: ' + s.certs.join(', ') + '. Coverage alone does not establish implementation.' : ''}`)
+  })
   return out
 }
 

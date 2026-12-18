@@ -53,6 +53,7 @@ export default function Work() {
 
   return (
     <section id="work" aria-label="Work">
+      <div className="wrap project-wrap pt-8"><Link href="/soc-lab" className="soc-invite"><span className="soc-invite-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M16 3 27 8v8c0 7-5 11-11 14C10 27 5 23 5 16V8Z"/><path d="M9 16h4l2-5 3 10 2-5h3"/></svg></span><span><span className="upgrade-eyebrow">Interactive security exercise</span><strong>Step into the SOC</strong><small>Three simulated alerts. Your triage decisions.</small></span><span className="soc-invite-arrow" aria-hidden="true">↗</span></Link></div>
       {current && (
         <div className="wrap project-wrap pt-8">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-xl border border-line bg-panel/70 px-5 py-4">

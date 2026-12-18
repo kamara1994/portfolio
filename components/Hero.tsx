@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { RESUME } from './Nav'
 import SeeMyWork from './SeeMyWork'
 import BlurImage from './BlurImage'
@@ -5,9 +6,9 @@ import BlurImage from './BlurImage'
 const CERTS = [
   { name: 'Security+', img: '/certs/security-plus.webp' },
   { name: 'PenTest+', img: '/certs/pentest-plus.webp' },
-  { name: 'CCNA', img: '' },
+  { name: 'CCNA', img: '/certs/ccna.png' },
   { name: 'PSAA', img: '/certs/tcm-psaa.webp' },
-  { name: 'AWS SAA', img: '' },
+  { name: 'AWS SAA', img: '/certs/aws-saa.svg' },
 ]
 
 /** Phone and tablet: the same name | portrait | focus composition as desktop, scaled to fit. */
@@ -90,7 +91,7 @@ function PhoneHero() {
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-line pb-12 pt-20 md:pb-16 md:pt-24">
+    <section className="premium-hero relative overflow-hidden border-b border-line pb-12 pt-20 md:pb-16 md:pt-24">
       <div className="wrap relative">
         <PhoneHero />
         {/* Desktop: name | portrait | focus */}
@@ -164,6 +165,11 @@ export default function Hero() {
           </div>
         </div>
 
+        <div className="hero-paths" aria-label="Portfolio quick links">
+          <Link href="/recruiter"><span className="upgrade-eyebrow">For recruiters</span><strong>60-second overview <span aria-hidden="true">↗</span></strong><small>Projects, credentials and contact</small></Link>
+          <Link href="/soc-lab"><span className="upgrade-eyebrow">Interactive exercise</span><strong>Try the SOC lab <span aria-hidden="true">↗</span></strong><small>Review fictional security alerts</small></Link>
+          <Link href="/#skills"><span className="upgrade-eyebrow">Technical evidence</span><strong>Explore applied skills <span aria-hidden="true">↗</span></strong><small>Trace skills to case studies</small></Link>
+        </div>
       </div>
     </section>
   )

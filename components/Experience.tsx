@@ -39,7 +39,7 @@ export default function Experience() {
                     {e.role} <span className="exp-at">· {e.company}</span>
                   </h3>
                   <ul className="exp-points mt-3 space-y-2 text-[15.5px] leading-relaxed text-snow/75">
-                    {e.bullets.map((b) => <li key={b}>{b}</li>)}
+                    {e.bullets.map((b, j) => <li key={b} className={j === (e.company === "BYU-Idaho IT Help Desk" ? 2 : 0) ? "experience-lead" : undefined}>{b}</li>)}
                   </ul>
                   <ul className="mt-4 flex flex-wrap gap-2" aria-label="Skills used">
                     {m.tags.map((t) => <li key={t} className="exp-tag">{t}</li>)}

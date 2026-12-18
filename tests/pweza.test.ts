@@ -63,3 +63,9 @@ test('the daily exam scorer catches bad answers and passes good ones', () => {
   assert.equal(c('graduation', 'He graduates in December 2026.'), true)
   assert.equal(c('graduation', 'My AI is having a moment'), false)
 })
+
+test('specific credentials and simulated SOC lab have grounded passages', () => {
+  assert.ok(CORPUS.some(p => p.title === 'AWS Certified Security – Specialty' && p.text.includes('December 13, 2026')))
+  assert.ok(retrieve('interactive fictional SOC lab alert triage exercise').some(p => p.id === 'soc-lab'))
+  assert.ok(CORPUS.some(p => p.id.startsWith('skill-') && p.text.includes('Documented project links:')))
+})

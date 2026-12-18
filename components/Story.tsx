@@ -40,7 +40,7 @@ export default function Story() {
 
   useEffect(() => {
     const el = root.current
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!el || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     el.classList.add('reveal-on')
 
     // Reveal the story lines and each milestone as it scrolls into view, and reset when it leaves, so it replays every time
@@ -58,12 +58,13 @@ export default function Story() {
       raf = 0
       if (!jt) return
       const r = jt.getBoundingClientRect()
+      if (r.bottom < 0 || r.top > window.innerHeight || !r.height) return
       const p = Math.min(1, Math.max(0, (window.innerHeight * 0.78 - r.top) / r.height))
       jt.style.setProperty('--fill', String(p))
       // Light the milestone the lantern is passing
       const ly = r.top + p * r.height
       let best: Element | null = null
-      rows.forEach((row) => { if (row.getBoundingClientRect().top + 22 <= ly + 30) best = row })
+      rows.forEach((row) => { if (row.getClientRects().length && row.getBoundingClientRect().top + 22 <= ly + 30) best = row })
       rows.forEach((row) => row.classList.toggle('is-lit', row === best && p > 0.01))
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(draw) }
@@ -105,6 +106,11 @@ export default function Story() {
           The <span className="text-[#6FD6FF]">journey</span>
         </p>
 
+        <nav className="story-chapters" aria-label="Journey chapters">
+          <a href="#journey-0">Freetown <small>Origins</small></a>
+          <a href="#journey-1">BYU-Idaho <small>Education</small></a>
+          <a href="#journey-8">Graduation <small>Class of 2026</small></a>
+        </nav>
         <div className="jt relative mt-10">
           <div aria-hidden className="jt-beam">
             <div className="jt-fill">
@@ -117,7 +123,7 @@ export default function Story() {
 
           <ol className="space-y-5" data-all={all}>
             {MILESTONES.map((m, i) => (
-              <li key={m.title} className={`jt-row group${i > 1 && !m.now ? ' phone-more' : ''}`} style={{ ['--c' as string]: m.color }}>
+              <li key={m.title} id={`journey-${i}`} className={`jt-row group${i > 1 && !m.now ? ' phone-more' : ''}`} style={{ ['--c' as string]: m.color }}>
                 <span className={`jt-node ${m.now ? 'is-now' : ''}`}>
                   <span aria-hidden className="jt-emoji">{m.icon}</span>
                   {m.now && <><span aria-hidden className="jt-ring" /><span aria-hidden className="jt-ring r2" /></>}

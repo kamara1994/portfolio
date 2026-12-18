@@ -15,7 +15,7 @@ const flagship = projects.filter((p) => p.placement === 'flagship').slice(0, 3)
 
 export default function RecruiterPage() {
   return (
-    <main className="wrap pb-16 pt-10 md:pt-14 print:pt-0">
+    <main id="main" className="wrap pb-16 pt-10 md:pt-14 print:pt-0">
       <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
         <Link href="/" className="tap text-[15px] text-smoke hover:text-snow">Back to full portfolio</Link>
         <div className="flex gap-3">
@@ -39,6 +39,7 @@ export default function RecruiterPage() {
         </dl>
       </header>
 
+      <div className="recruiter-path print:hidden"><div><span className="upgrade-eyebrow">60-second review</span><strong>Start with the evidence.</strong></div><Link href="/#credentials">Credentials ↗</Link><Link href="/#skills">Skills ↗</Link><Link href="/soc-lab">Try the SOC exercise ↗</Link></div>
       <div className="mt-8 grid gap-10 lg:grid-cols-12">
         <section className="lg:col-span-4">
           <h2 className="rs-h">Target roles</h2>
