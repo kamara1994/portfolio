@@ -1822,3 +1822,35 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 :root[data-theme="day"] .text-\[\#6FD6FF\], :root[data-theme="day"] .text-\[\#8AD4FF\] { color:#12618d; }
 :root[data-theme="day"] .text-\[\#FFB547\] { color:#955a05; }
 :root[data-theme="day"] .text-slate-200 { color:#e2e8f0; }
+
+
+/* Navigation hover: two precise halves of the same word meet at its center.
+   The original label controls width and remains the accessible link name. */
+.nav-split-label { position:relative; display:inline-block; white-space:nowrap; }
+.nav-split-original { display:block; }
+.nav-split-half {
+  position:absolute; inset:0; display:block; opacity:0; pointer-events:none;
+}
+.nav-split-left { clip-path:inset(-5px 50% -5px -5px); }
+.nav-split-right { clip-path:inset(-5px -5px -5px 50%); }
+@media (prefers-reduced-motion:no-preference) {
+  .nav-glass-link:is(:hover,:focus-visible) .nav-split-original { opacity:0; }
+  .nav-glass-link:is(:hover,:focus-visible) .nav-split-half {
+    opacity:1; animation-duration:.56s; animation-timing-function:cubic-bezier(.2,.78,.2,1);
+    animation-fill-mode:both;
+  }
+  .nav-glass-link:is(:hover,:focus-visible) .nav-split-left { animation-name:nav-merge-left; }
+  .nav-glass-link:is(:hover,:focus-visible) .nav-split-right { animation-name:nav-merge-right; }
+}
+@keyframes nav-merge-left {
+  0% { transform:translateX(-14px); opacity:.15; filter:blur(2px); }
+  35% { opacity:1; }
+  72% { transform:translateX(-1px); filter:blur(0); }
+  100% { transform:translateX(0); opacity:1; filter:blur(0); }
+}
+@keyframes nav-merge-right {
+  0% { transform:translateX(14px); opacity:.15; filter:blur(2px); }
+  35% { opacity:1; }
+  72% { transform:translateX(1px); filter:blur(0); }
+  100% { transform:translateX(0); opacity:1; filter:blur(0); }
+}

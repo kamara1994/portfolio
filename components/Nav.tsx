@@ -87,7 +87,11 @@ export default function Nav() {
                     aria-current={current === id ? 'true' : undefined}
                     className={`nav-glass-link ${current === id ? 'is-current' : ''} ${(hover ?? current) === id ? 'is-lit' : ''}`}
                   >
-                    {l.label}
+                    <span className="nav-split-label">
+                      <span className="nav-split-original">{l.label}</span>
+                      <span aria-hidden="true" className="nav-split-half nav-split-left">{l.label}</span>
+                      <span aria-hidden="true" className="nav-split-half nav-split-right">{l.label}</span>
+                    </span>
                   </a>
                 </li>
               )
