@@ -116,13 +116,15 @@ export default function FlipStatus() {
 
   useEffect(() => {
     const update = () => {
+      const preview = new URLSearchParams(window.location.search).get('sky')
       const hour = new Date().getHours()
-      setDay(hour >= 6 && hour < 18)
+      setDay(preview === 'day' || (preview !== 'night' && hour >= 6 && hour < 18))
     }
     update()
     const timer = window.setInterval(update, 15000)
     document.addEventListener('visibilitychange', update)
-    return () => { window.clearInterval(timer); document.removeEventListener('visibilitychange', update) }
+    window.addEventListener('popstate', update)
+    return () => { window.clearInterval(timer); document.removeEventListener('visibilitychange', update); window.removeEventListener('popstate', update) }
   }, [])
 
   useEffect(() => {

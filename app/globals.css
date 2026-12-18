@@ -1585,7 +1585,7 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   background: none; color:#082038; -webkit-text-fill-color:#082038;
   text-shadow:0 0 6px #f4fbff,0 0 2px #fff; font-weight:700;
 }
-.sky.sky-day { background:linear-gradient(180deg,#4b99d8,#b8dff7 77%,#f3f4e6); }
+.sky.sky-day { background:linear-gradient(180deg,#258adf,#8cd3fa 77%,#e5f4ff); }
 .sky-day .sky-glow { background:radial-gradient(ellipse at 25% 20%,#ffe5a788,transparent 58%); }
 .sky-day .sky-clouds-back { opacity:.36; filter:brightness(1.9); }
 .sky-day .sky-clouds-front { opacity:.56; }
@@ -1598,34 +1598,99 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 /* Earned degree: a full-bleed real campus photograph with a legible, layered navy treatment. */
 #credentials .cred-card.cred-degree {
   position:relative; isolation:isolate; overflow:hidden;
-  grid-template-columns:minmax(0,1fr) 150px; min-height:290px!important;
-  padding:clamp(22px,4vw,46px)!important; column-gap:24px;
+  grid-template-columns:minmax(0,1fr) 110px; min-height:164px!important;
+  padding:clamp(14px,2vw,24px)!important; column-gap:24px;
   border:1px solid #7596b55c; border-radius:22px;
   background:linear-gradient(90deg,#081629 0%,#081629f0 25%,#081629a8 52%,#08162924 100%),
-    linear-gradient(0deg,#06101eaa,transparent 60%),url('/certs/byui-campus.jpg') 74% 47%/cover no-repeat;
+    linear-gradient(0deg,#06101eaa,transparent 60%),url('/certs/byui-graduation.webp') right 53%/cover no-repeat;
   box-shadow:0 18px 38px -25px #000, inset 0 1px 0 #ffffff1a;
 }
 #credentials .cred-card.cred-degree .cred-heading,
-#credentials .cred-card.cred-degree .cred-description { max-width:46ch!important; color:#e2eaf5!important; text-shadow:0 1px 5px #000; }
-#credentials .cred-card.cred-degree .degree-title { color:#fff; font-family:"Barlow Condensed",Barlow,sans-serif; font-weight:700; font-size:clamp(30px,4.6vw,56px); letter-spacing:-.012em; line-height:.98; }
+#credentials .cred-card.cred-degree .cred-description { max-width:64ch!important; color:#e2eaf5!important; text-shadow:0 1px 5px #000; }
+#credentials .cred-card.cred-degree .degree-title { color:#fff; font-family:"Barlow Condensed",Barlow,sans-serif; font-weight:700; font-size:clamp(26px,3vw,40px); letter-spacing:-.012em; line-height:.98; }
 #credentials .cred-card.cred-degree .degree-university { color:#d3dfea; font-size:clamp(15px,1.6vw,19px); font-weight:500; }
-#credentials .cred-card.cred-degree .cred-description { margin-top:12px!important; font-size:15px!important; line-height:1.6!important; display:block; }
-#credentials .cred-card.cred-degree .cred-campus { width:150px!important; grid-row:1 / span 4!important; align-self:center; justify-self:end; background:#06142699!important; border:1px solid #d7ecff4d; border-radius:15px; padding:14px!important; backdrop-filter:blur(5px); }
-#credentials .cred-card.cred-degree .cred-campus .cred-campus-logo { width:120px!important; max-width:100%; background:none; padding:0; aspect-ratio:auto; filter:none!important; transform:none!important; opacity:1!important; }
-#credentials .cred-card.cred-degree .degree-actions { grid-column:1; grid-row:3; align-self:end; justify-content:flex-start; gap:10px; flex-wrap:wrap; }
+#credentials .cred-card.cred-degree .cred-description { margin-top:6px!important; font-size:14px!important; line-height:1.45!important; display:block; }
+#credentials .cred-card.cred-degree .cred-campus { width:110px!important; grid-row:1 / span 3!important; align-self:center; justify-self:end; background:#06142680!important; border:1px solid #d7ecff35; border-radius:12px; padding:9px!important; backdrop-filter:blur(5px); }
+#credentials .cred-card.cred-degree .cred-campus .cred-campus-logo { width:88px!important; max-width:100%; background:none; padding:0; aspect-ratio:auto; filter:none!important; transform:none!important; opacity:1!important; }
+#credentials .cred-card.cred-degree .degree-actions { grid-column:1; grid-row:3; align-self:end; justify-content:flex-start; margin-top:8px!important; gap:10px; flex-wrap:wrap; }
 #credentials .cred-card.cred-degree .cred-status.is-earned { background:#062d25ed!important; color:#b3f5d7; border:1px solid #72d9ae9e; padding:6px 12px; font-weight:700; font-size:13px; }
 .degree-date { color:#e7edf5; font-size:14px; font-weight:500; text-shadow:0 1px 4px #000; }
 .degree-photo-credit { grid-column:1 / -1; grid-row:4; color:#c9d6e6; font-size:11px; margin-top:16px; text-shadow:0 1px 4px #000; }
 .degree-photo-credit a { text-decoration:underline; text-underline-offset:2px; }
 @media(max-width:639px) {
   #credentials .cred-card.cred-degree {
-    grid-template-columns:minmax(0,1fr) 82px; min-height:300px!important;
-    padding:20px!important; column-gap:12px; background-position:50% 50%;
-    background-image:linear-gradient(90deg,#081629f5,#081629b5 58%,#08162950),linear-gradient(0deg,#081629d9,transparent),url('/certs/byui-campus.jpg');
+    grid-template-columns:minmax(0,1fr) 82px; min-height:180px!important;
+    padding:14px!important; column-gap:12px; background-position:70% 50%;
+    background-image:linear-gradient(90deg,#081629f5,#081629b5 58%,#08162950),linear-gradient(0deg,#081629d9,transparent),url('/certs/byui-graduation.webp');
   }
   #credentials .cred-card.cred-degree .cred-campus { width:82px!important; padding:8px!important; align-self:start; }
   #credentials .cred-card.cred-degree .cred-campus .cred-campus-logo { width:66px!important; }
   #credentials .cred-card.cred-degree .degree-actions { grid-column:1/-1; }
-  #credentials .cred-card.cred-degree .degree-title { font-size:31px; }
+  #credentials .cred-card.cred-degree .degree-title { font-size:26px; }
   .degree-break { display:none; }
+}
+
+/* Enlarge disclosure previews without driving the summary's height.
+   The spacer keeps the pre-existing layout height; the images occupy its full visual height. */
+#credentials .cred-dropdown .cred-disclosure { position:relative; }
+#credentials .cred-disclosure-stack {
+  flex:0 0 152px; height:40px; padding:0; position:static;
+}
+#credentials .cred-disclosure-stack img {
+  position:absolute; top:7px; bottom:7px;
+  height:calc(100% - 14px); width:auto; max-width:none; aspect-ratio:1;
+  padding:3px; margin:0; border-radius:11px; object-fit:contain;
+  background:#182b42; border:1px solid #638bad;
+  box-shadow:0 3px 10px #0007;
+}
+#credentials .cred-disclosure-stack img:first-child { left:clamp(14px,3vw,24px); z-index:1; }
+#credentials .cred-disclosure-stack img:nth-child(2) { left:calc(clamp(14px,3vw,24px) + 37px); z-index:2; }
+#credentials .cred-disclosure-stack img:nth-child(3) { left:calc(clamp(14px,3vw,24px) + 74px); z-index:3; }
+#credentials .cred-disclosure-stack img:nth-child(2) { filter:brightness(1.28); }
+@media(max-width:540px) {
+  #credentials .cred-disclosure-stack { flex-basis:57px; height:29px; }
+  #credentials .cred-disclosure-stack img { top:50%; bottom:auto; transform:translateY(-50%); height:44px; width:44px; border-radius:8px; padding:2px; }
+  #credentials .cred-disclosure-stack img:first-child { left:6px; }
+  #credentials .cred-disclosure-stack img:nth-child(2) { left:18px; }
+  #credentials .cred-disclosure-stack img:nth-child(3) { left:30px; }
+}
+/* Compact degree: one line of headline when space permits; keep the graduation image on the right. */
+#credentials .cred-card.cred-degree { grid-template-rows:auto auto auto!important; }
+#credentials .cred-card.cred-degree .degree-title { line-height:1.05; }
+#credentials .cred-card.cred-degree .degree-actions { margin-top:8px!important; }
+.degree-break { display:none; }
+/* Keep the original disclosure's text-controlled height at every breakpoint. */
+#credentials .cred-disclosure-stack img + img { margin-left:0; }
+@media(min-width:541px) {
+  #credentials .cred-disclosure-stack img { top:50%; bottom:auto; height:min(calc(100% - 14px),92px); transform:translateY(-50%); }
+}
+@media(min-width:541px) and (max-width:800px) {
+  #credentials .cred-disclosure-stack { flex-basis:112px; }
+  #credentials .cred-disclosure-stack img { height:min(calc(100% - 14px),66px); }
+  #credentials .cred-disclosure-stack img:nth-child(2) { left:calc(clamp(14px,3vw,24px) + 24px); }
+  #credentials .cred-disclosure-stack img:nth-child(3) { left:calc(clamp(14px,3vw,24px) + 48px); }
+}
+@media(max-width:540px) { #credentials .cred-disclosure-stack { flex-basis:63px; } }
+/* The cap/diploma art remains unobstructed at the right, with university branding next to the title. */
+#credentials .cred-card.cred-degree {
+  grid-template-columns:86px minmax(0,1fr) minmax(0,28%);
+  column-gap:18px;
+  background-color:#081629;
+  background-position:center,center,right center;
+  background-size:100% 100%,100% 100%,auto 125%;
+}
+#credentials .cred-card.cred-degree .cred-campus {
+  grid-column:1; grid-row:1 / span 3!important; width:86px!important; justify-self:start;
+}
+#credentials .cred-card.cred-degree .cred-campus .cred-campus-logo { width:68px!important; }
+#credentials .cred-card.cred-degree .cred-heading,
+#credentials .cred-card.cred-degree .cred-description,
+#credentials .cred-card.cred-degree .degree-actions { grid-column:2; }
+@media(max-width:639px) {
+  #credentials .cred-card.cred-degree { grid-template-columns:minmax(0,1fr) 74px; column-gap:10px; background-size:100% 100%,100% 100%,auto 100%; }
+  #credentials .cred-card.cred-degree .cred-campus { grid-column:2; grid-row:1 / span 2!important; width:74px!important; justify-self:end; }
+  #credentials .cred-card.cred-degree .cred-campus .cred-campus-logo { width:58px!important; }
+  #credentials .cred-card.cred-degree .cred-heading,
+  #credentials .cred-card.cred-degree .cred-description { grid-column:1; }
+  #credentials .cred-card.cred-degree .degree-actions { grid-column:1 / -1; }
 }

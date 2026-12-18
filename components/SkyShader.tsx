@@ -42,12 +42,12 @@ void main(){
   vec2 p=gl_FragCoord.xy;
   float h=R.y;
   vec2 m=moonPos();
-  float r=h*.25;
+  float r=h*mix(.25,.32,D);
   float dm=length(p-m);
 
   // sky: deep blue night, lighter near the horizon, scattered moonlight
   vec2 uv=p/R;
-  vec3 col=mix(mix(vec3(.035,.06,.13),vec3(.02,.035,.085),uv.y),mix(vec3(.72,.88,.98),vec3(.12,.47,.78),uv.y),D);
+  vec3 col=mix(mix(vec3(.035,.06,.13),vec3(.02,.035,.085),uv.y),mix(vec3(.54,.83,1.),vec3(.035,.37,.78),uv.y),D);
   col+=mix(vec3(.08,.10,.16),vec3(.06,.08,.09),D)*(1.-uv.y)*.6;
   float glow=exp(-dm/(h*1.1))*.22+exp(-dm/(h*.38))*.34+exp(-dm/(h*.16))*.55;
   col+=mix(vec3(.80,.84,.92),vec3(1.,.82,.36),D)*glow*(1.+.35*H);
@@ -70,7 +70,7 @@ void main(){
     float lam=max(0.,dot(nrm,normalize(vec3(.28,.18,.94))));
     vec3 mc=vec3(1.,.985,.955)*alb*(.55+.6*lam)*(.86+.14*z)*1.28;
     float edge=smoothstep(1.,.965,sqrt(l2));
-    vec3 sun=mix(vec3(1.,.72,.18),vec3(1.,.99,.83),smoothstep(0.,.9,z))*1.7;
+    vec3 sun=mix(vec3(1.,.48,.025),vec3(1.,.96,.58),smoothstep(0.,.9,z))*1.12;
     col=mix(col,mix(mc,sun,D),edge);
   }
 
@@ -93,6 +93,14 @@ void main(){
   col=mix(col,nearCol,dNear*.9);
   // light leaking through thin cloud in front of the moon
   col+=vec3(.95,.93,.88)*exp(-dm/(h*.25))*(dFar+dNear)*.2*smoothstep(r*.85,r*1.25,dm);
+
+  // Warm sunlight breaks through the cloud cover without hiding the solar disc.
+  if(D>.5){
+    float sunEdge=1.-smoothstep(r*.91,r*1.05,dm);
+    vec3 gold=mix(vec3(1.,.51,.035),vec3(1.,.96,.66),1.-smoothstep(0.,r,dm));
+    col=mix(col,gold*1.22,sunEdge*.85);
+    col+=vec3(1.,.64,.09)*exp(-abs(dm-r)/(h*.09))*.12;
+  }
 
   // filmic finish: gentle tonemap, vignette, grain
   col=col/(1.+col*.32);
