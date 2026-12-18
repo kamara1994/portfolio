@@ -16,6 +16,7 @@ precision highp float;
 uniform vec2 R;      // canvas size in device pixels
 uniform float T;     // seconds
 uniform float H;     // hover 0..1
+uniform float D;     // daylight 0 or 1
 
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -46,14 +47,14 @@ void main(){
 
   // sky: deep blue night, lighter near the horizon, scattered moonlight
   vec2 uv=p/R;
-  vec3 col=mix(vec3(.035,.06,.13),vec3(.02,.035,.085),uv.y);
-  col+=vec3(.08,.10,.16)*(1.-uv.y)*.6;
+  vec3 col=mix(mix(vec3(.035,.06,.13),vec3(.02,.035,.085),uv.y),mix(vec3(.72,.88,.98),vec3(.12,.47,.78),uv.y),D);
+  col+=mix(vec3(.08,.10,.16),vec3(.06,.08,.09),D)*(1.-uv.y)*.6;
   float glow=exp(-dm/(h*1.1))*.22+exp(-dm/(h*.38))*.34+exp(-dm/(h*.16))*.55;
-  col+=vec3(.80,.84,.92)*glow*(1.+.35*H);
+  col+=mix(vec3(.80,.84,.92),vec3(1.,.82,.36),D)*glow*(1.+.35*H);
 
   // stars
   vec2 g=p/(h*.11);vec2 id=floor(g);float s=h21(id);
-  if(s>.93){vec2 c=fract(g)-.5+.3*(vec2(h21(id+7.),h21(id+13.))-.5);
+  if(s>.93 && D<.5){vec2 c=fract(g)-.5+.3*(vec2(h21(id+7.),h21(id+13.))-.5);
     float tw=.55+.45*sin(T*(1.5+s*3.)+s*40.);
     col+=vec3(.9,.93,1.)*smoothstep(.07,0.,length(c))*tw*.8*max(0.,1.-glow*2.);}
 
@@ -69,7 +70,8 @@ void main(){
     float lam=max(0.,dot(nrm,normalize(vec3(.28,.18,.94))));
     vec3 mc=vec3(1.,.985,.955)*alb*(.55+.6*lam)*(.86+.14*z)*1.28;
     float edge=smoothstep(1.,.965,sqrt(l2));
-    col=mix(col,mc,edge);
+    vec3 sun=mix(vec3(1.,.72,.18),vec3(1.,.99,.83),smoothstep(0.,.9,z))*1.7;
+    col=mix(col,mix(mc,sun,D),edge);
   }
 
   // two cloud decks drifting at different speeds, lit by the moon
@@ -81,8 +83,8 @@ void main(){
 
   float lit=exp(-dm/(h*.75));
   float rim=exp(-dm/(h*.38));
-  vec3 cDark=vec3(.12,.15,.24);
-  vec3 cLit=vec3(.86,.88,.94);
+  vec3 cDark=mix(vec3(.12,.15,.24),vec3(.60,.75,.86),D);
+  vec3 cLit=mix(vec3(.86,.88,.94),vec3(1.,.98,.91),D);
   vec3 farCol=mix(cDark*.8,cLit*.8,.18+.75*lit);
   farCol+=vec3(1.,.97,.9)*rim*(1.-dFar)*.9*(1.+.4*H);
   col=mix(col,farCol,dFar*.78);
@@ -97,10 +99,11 @@ void main(){
   col*=1.-.35*pow(abs(uv.x-.5)*1.6,3.);
   col+=(h21(p+fract(T)*97.)-.5)*.035;
   col=pow(col,vec3(.95));
+  col=mix(col,min(vec3(1.),col*1.25+vec3(.08,.08,.08)),D);
   gl_FragColor=vec4(col,1.);
 }`
 
-export default function SkyShader({ hover = false }: { hover?: boolean }) {
+export default function SkyShader({ hover = false, day = false }: { hover?: boolean; day?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null)
   const hoverRef = useRef(0)
   const targetHover = useRef(0)
@@ -128,7 +131,9 @@ export default function SkyShader({ hover = false }: { hover?: boolean }) {
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
     const loc = gl.getAttribLocation(prog, 'a')
     gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
-    const uR = gl.getUniformLocation(prog, 'R'), uT = gl.getUniformLocation(prog, 'T'), uH = gl.getUniformLocation(prog, 'H')
+    const uR = gl.getUniformLocation(prog, 'R'), uT = gl.getUniformLocation(prog, 'T'), uH = gl.getUniformLocation(prog, 'H'), uD = gl.getUniformLocation(prog, 'D')
+
+    gl.uniform1f(uD, day ? 1 : 0)
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -164,8 +169,9 @@ export default function SkyShader({ hover = false }: { hover?: boolean }) {
     return () => {
       cancelAnimationFrame(raf); ro.disconnect(); io.disconnect()
       canvas.parentElement?.classList.remove('sky-live')
+      gl.deleteBuffer(buf); gl.deleteProgram(prog); gl.deleteShader(vs); gl.deleteShader(fs)
     }
-  }, [])
+  }, [day])
 
   return <canvas ref={ref} aria-hidden className="sky-canvas" />
 }

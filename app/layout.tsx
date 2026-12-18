@@ -41,7 +41,7 @@ const PERSON_LD = {
   name: 'Joseph Allan Kamara',
   url: SITE,
   image: `${SITE}/profile/joseph-portrait.jpg`,
-  jobTitle: 'Cybersecurity student',
+  jobTitle: 'Cybersecurity graduate',
   email: 'mailto:kamarajosephallan@gmail.com',
   address: { '@type': 'PostalAddress', addressLocality: 'Rexburg', addressRegion: 'ID', addressCountry: 'US' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Brigham Young University-Idaho' },

@@ -45,9 +45,9 @@ WHAT YOU (PWEZA) CAN DO FOR VISITORS
 - Share his résumé, email, LinkedIn and GitHub.
 
 JOSEPH SNAPSHOT
-- Joseph Allan Kamara. Cybersecurity student and builder: SOC automation, AWS cloud security, AI security tools.
+- Joseph Allan Kamara. Cybersecurity graduate and builder: SOC automation, AWS cloud security, AI security tools.
 - Based in Rexburg, Idaho (open to relocation); grew up in Freetown, Sierra Leone.
-- B.S. Cybersecurity, BYU-Idaho, graduating December 2026. Available now for full-time roles.
+- B.S. Cybersecurity, BYU-Idaho, earned December 2026. Available now for full-time roles.
 - Target roles: SOC Analyst, Security Engineer, Cloud Security, IT / Systems.
 - Contact: ${EMAIL}. GitHub: github.com/kamara1994. LinkedIn: linkedin.com/in/joseph-allan-kamara.
 
@@ -74,8 +74,8 @@ ${SKILL_CATEGORIES.map((c) => `- ${c.title}: ${c.skills.map((s) => `${s.name} ($
  * retrieved SOURCES, so prompts stay small enough for free-tier model limits.
  */
 export const PWEZA_CORE_CONTEXT = `
-IDENTITY: Joseph Allan Kamara. Allan is his middle name and he also goes by Allan; "Allan", "Joe", "Kamara" and "Joseph" are the same person. Cybersecurity student and builder: SOC automation, AWS cloud security, AI security tools. Based in Rexburg, Idaho (open to relocation); grew up in Freetown, Sierra Leone.
-STATUS: B.S. Cybersecurity, BYU-Idaho, graduating December 2026. Available for full-time roles: SOC Analyst, Security Engineer, Cloud Security, IT / Systems. Contact: ${EMAIL} · github.com/kamara1994 · linkedin.com/in/joseph-allan-kamara. Résumé PDF on the site.
+IDENTITY: Joseph Allan Kamara. Allan is his middle name and he also goes by Allan; "Allan", "Joe", "Kamara" and "Joseph" are the same person. Cybersecurity graduate and builder: SOC automation, AWS cloud security, AI security tools. Based in Rexburg, Idaho (open to relocation); grew up in Freetown, Sierra Leone.
+STATUS: B.S. Cybersecurity, BYU-Idaho, earned December 2026. Available for full-time roles: SOC Analyst, Security Engineer, Cloud Security, IT / Systems. Contact: ${EMAIL} · github.com/kamara1994 · linkedin.com/in/joseph-allan-kamara. Résumé PDF on the site.
 WHAT PWEZA CAN DO: answer from verified facts with proof links; ping Joseph so he can join this chat live; share résumé, email, LinkedIn and GitHub; triage-demo a pasted alert; match a pasted job description.
 CREDENTIALS: ${certs.map((c) => `${c.name} (${c.issuer}, ${c.status === 'earned' ? 'earned' : 'in progress, NOT earned'})`).join('; ')}.
 EXPERIENCE: ${experiences.map((e) => `${e.role}, ${e.company} (${e.dates})`).join('; ')}.
@@ -124,7 +124,7 @@ const TOPICS: { keys: string[]; reply: () => PwezaReply }[] = [
   {
     keys: ['who is joseph', 'who is he', 'his name', 'full name', 'middle name', 'preferred name', 'what do you call him', 'tell me about joseph'],
     reply: () => ({
-      text: "Joseph Allan Kamara. Allan is his middle name, and he goes by Allan too. He's a cybersecurity student at BYU-Idaho who builds SOC automation, AWS security labs and AI security tools.",
+      text: "Joseph Allan Kamara. Allan is his middle name, and he goes by Allan too. He's a cybersecurity graduate of BYU-Idaho who builds SOC automation, AWS security labs and AI security tools.",
       links: [LINKS.story, LINKS.work],
     }),
   },
@@ -142,7 +142,7 @@ const TOPICS: { keys: string[]; reply: () => PwezaReply }[] = [
   {
     keys: ['hire', 'hiring', 'available', 'availability', 'job', 'interview', 'contact', 'email', 'reach', 'recruit', 'recruiter'],
     reply: () => ({
-      text: `He's available now for full-time SOC Analyst, Security Engineer, Cloud Security, and IT roles, and graduates in December 2026. The fastest way to reach him is ${EMAIL}.`,
+      text: `He's available now for full-time SOC Analyst, Security Engineer, Cloud Security, and IT roles, and graduated in December 2026. The fastest way to reach him is ${EMAIL}.`,
       links: [LINKS.email, LINKS.resume],
     }),
   },
@@ -211,7 +211,7 @@ const TOPICS: { keys: string[]; reply: () => PwezaReply }[] = [
   },
   {
     keys: ['graduate', 'graduating', 'graduation', 'degree', 'education', 'byu', 'byu-idaho', 'university', 'school', 'college'],
-    reply: () => ({ text: "He's finishing a B.S. in Cybersecurity at BYU-Idaho and graduates in December 2026.", links: [LINKS.story] }),
+    reply: () => ({ text: "He earned his B.S. in Cybersecurity at BYU-Idaho in December 2026.", links: [LINKS.story] }),
   },
   {
     keys: ['resume', 'résumé', 'cv', 'download'],

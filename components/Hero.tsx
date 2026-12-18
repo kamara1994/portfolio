@@ -74,7 +74,7 @@ function PhoneHero() {
         <p className="mt-3 max-w-[46ch] text-[clamp(16px,4.2vw,19px)] leading-relaxed text-snow/85">
           I build SOC automation, AWS cloud security labs, and AI tools that catch threats faster.
         </p>
-        <p className="mt-3 text-[14px] text-smoke">B.S. Cybersecurity, BYU-Idaho, graduating December 2026</p>
+        <p className="mt-3 text-[14px] text-smoke">B.S. Cybersecurity, BYU-Idaho · Class of 2026</p>
         <div className="btn-row mt-6 flex flex-wrap gap-3">
           <SeeMyWork />
           <a href={RESUME} target="_blank" rel="noopener" className="btn-ghost">Download résumé</a>
@@ -141,7 +141,7 @@ export default function Hero() {
             <p className="mt-4 max-w-[40ch] text-[clamp(17px,1.3vw,20px)] leading-relaxed text-snow/85">
               I build SOC automation, AWS cloud security labs, and AI tools that catch threats faster.
             </p>
-            <p className="mt-3 text-[15px] text-smoke">B.S. Cybersecurity, BYU-Idaho, graduating December 2026</p>
+            <p className="mt-3 text-[15px] text-smoke">B.S. Cybersecurity, BYU-Idaho · Class of 2026</p>
             <p className="now-line mt-4">
               <span className="now-tag">Now</span>
               AWS Certified Security – Specialty and Solutions Architect – Associate. Recently earned CompTIA Linux+.

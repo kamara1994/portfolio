@@ -87,7 +87,7 @@ export async function renderPdf(t: Tailored): Promise<Uint8Array> {
   section('Certifications')
   para(certs.map((c) => `${c.name.replace(/ —.*$/, '')}${c.status === 'earned' ? '' : ' (in progress)'}`).join(' · '))
   section('Skills'); para(t.skills.join(' · '))
-  section('Education'); para('B.S. Cybersecurity, Brigham Young University–Idaho · Expected December 2026')
+  section('Education'); para('B.S. Cybersecurity, Brigham Young University–Idaho · Earned December 2026')
   y = Math.max(y, M)
   page.drawText(pdfSafe(`Tailored for: ${t.role} · Generated from verified facts at josephkamara.vercel.app`), { x: M, y: M - 18, size: 7.2, font: reg, color: mute })
   return doc.save()

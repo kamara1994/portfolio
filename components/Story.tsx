@@ -30,7 +30,7 @@ const MILESTONES: Milestone[] = [
     desc: 'Designing secure, resilient, high-performing and cost-optimized architectures on AWS.' },
   { when: 'Dec 2026', tag: 'Certification', title: 'AWS Security – Specialty and CompTIA Linux+', sub: 'Cloud security and Linux administration', color: '#FF9900', icon: '🛡️',
     desc: 'Earned both credentials in December 2026.' },
-  { when: 'Dec 2026', tag: 'Now', title: 'B.S. Cybersecurity', sub: 'Graduating from BYU-Idaho', color: '#4BE3C8', icon: '🚀', now: true,
+  { when: 'Dec 2026', tag: 'Now', title: 'B.S. Cybersecurity', sub: 'Graduated from BYU-Idaho', color: '#4BE3C8', icon: '🚀', now: true,
     desc: 'Based in Rexburg, Idaho, open to relocation, and available for SOC Analyst, Security Engineer, Cloud Security, and IT roles.' },
 ]
 
@@ -93,7 +93,7 @@ export default function Story() {
                 />
                 <LineReveal
                   startLine={10}
-                  parts={[{ text: 'Today I am finishing my B.S. in Cybersecurity at BYU-Idaho and building the work to back it up. I use AI where it cuts analyst toil, and I keep a human approving every containment decision.' }]}
+                  parts={[{ text: 'I earned my B.S. in Cybersecurity at BYU-Idaho in December 2026 and continue building the work to back it up. I use AI where it cuts analyst toil, and I keep a human approving every containment decision.' }]}
                 />
               </div>
             </div>

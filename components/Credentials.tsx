@@ -172,11 +172,15 @@ export default function Credentials() {
               <img className="cred-campus-logo" src="/certs/byui-logo.svg" alt="" width={177} height={105} loading="eager" decoding="async" />
             </div>
             <div className="cred-heading">
-                <p className="text-[18px] font-semibold leading-snug text-snow">B.S. Cybersecurity</p>
-                <p className="mt-1 text-[14.5px] text-smoke">Brigham Young University–Idaho · Dec 2026</p>
+                <h3 className="degree-title">Bachelor of Science<br className="degree-break" /> in Cybersecurity</h3>
+                <p className="degree-university">Brigham Young University–Idaho</p>
             </div>
             <p className="cred-description mt-4 text-[14.5px] leading-relaxed text-snow/75">Networking, operating systems, cryptography, and security fundamentals.</p>
-            <div className="cred-actions"><span className="cred-status">📅 Final semester</span></div>
+            <div className="cred-actions degree-actions">
+              <span className="cred-status is-earned"><span aria-hidden="true">✓</span> Degree earned</span>
+              <span className="degree-date">December 2026 · Class of 2026</span>
+            </div>
+            <p className="degree-photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Spori_Building.jpg" target="_blank" rel="noopener noreferrer">Ken Lund</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a></p>
           </li>
         </ul>
         <p className="cred-footer">

@@ -14,15 +14,15 @@ const STARS: [number, number, number, number, number][] = [
 ]
 
 /** A living night sky: twinkling stars, a slowly gliding moon, and layered drifting clouds. */
-function NightSky({ hover }: { hover: boolean }) {
+function LivingSky({ hover, day }: { hover: boolean; day: boolean }) {
   return (
-    <span aria-hidden className="sky">
+    <span aria-hidden className={`sky ${day ? 'sky-day' : 'sky-night'}`}>
       <span className="sky-glow" />
-      <span className="sky-stars">
+      {!day && <span className="sky-stars">
         {STARS.map(([l, t, s, d, dur], i) => (
           <i key={i} style={{ left: `${l}%`, top: `${t}%`, width: s, height: s, animationDelay: `${d}s`, animationDuration: `${dur}s` }} />
         ))}
-      </span>
+      </span>}
 
       <svg className="sky-clouds sky-clouds-back" viewBox="0 0 600 60" preserveAspectRatio="none">
         <defs>
@@ -42,7 +42,7 @@ function NightSky({ hover }: { hover: boolean }) {
 
       <span className="sky-moon-track">
         <span className="sky-moon-bob">
-          <svg className="sky-moon" viewBox="0 0 40 40">
+          {day ? <span className="sky-sun" /> : <svg className="sky-moon" viewBox="0 0 40 40">
             <defs>
               <radialGradient id="fs-moon-base" cx="38%" cy="34%" r="72%">
                 <stop offset="0%" stopColor="#FFFEF7" />
@@ -67,7 +67,7 @@ function NightSky({ hover }: { hover: boolean }) {
               <ellipse cx="19" cy="29.5" rx="3" ry="2" fill="#9C8C68" opacity="0.12" />
               <circle cx="20" cy="20" r="19" fill="url(#fs-moon-shade)" />
             </g>
-          </svg>
+          </svg>}
         </span>
       </span>
 
@@ -101,17 +101,29 @@ function NightSky({ hover }: { hover: boolean }) {
         <span className="sky-moon-bob"><span className="sky-moonlight" /></span>
       </span>
 
-      <span className="sky-shooting-star" />
-      <SkyShader hover={hover} />
+      {!day && <span className="sky-shooting-star" />}
+      <SkyShader hover={hover} day={day} />
       <span className="sky-sheen" />
     </span>
   )
 }
 
-/** Top-left pill: a night sky with OPEN TO WORK / HIRE ME flipping every 4s; pauses on hover/focus; links to Contact. */
+/** Day/night follows the visitor’s local clock; the existing contact action stays unchanged. */
 export default function FlipStatus() {
   const [flipped, setFlipped] = useState(false)
   const [paused, setPaused] = useState(false)
+  const [day, setDay] = useState(false)
+
+  useEffect(() => {
+    const update = () => {
+      const hour = new Date().getHours()
+      setDay(hour >= 6 && hour < 18)
+    }
+    update()
+    const timer = window.setInterval(update, 15000)
+    document.addEventListener('visibilitychange', update)
+    return () => { window.clearInterval(timer); document.removeEventListener('visibilitychange', update) }
+  }, [])
 
   useEffect(() => {
     if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -122,20 +134,20 @@ export default function FlipStatus() {
   return (
     <Link
       href="/#contact"
-      className="status-pill"
+      className={`status-pill ${day ? 'status-day' : 'status-night'}`}
+      aria-label="Open to work — Hire me, contact Joseph"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <NightSky hover={paused} />
-      <span className="flip">
+      <LivingSky hover={paused} day={day} />
+      <span className="flip" aria-hidden="true">
         <span className={`flip-inner ${flipped ? 'is-flipped' : ''}`}>
           <span className="flip-face">Open to work</span>
           <span className="flip-face flip-back">Hire me</span>
         </span>
       </span>
-      <span className="sr-only">, contact Joseph</span>
     </Link>
   )
 }

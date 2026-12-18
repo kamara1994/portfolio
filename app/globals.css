@@ -1572,3 +1572,60 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   #credentials .cred-disclosure-stack img + img { margin-left: -15px; }
   .cred-disclosure-arrow { flex-basis: 29px; height: 29px; }
 }
+
+/* Hire Me: visitor-local daylight and moonlight. The CSS scene also works without WebGL. */
+.status-pill.status-day {
+  background: linear-gradient(#d2eeff,#b2d9f7) padding-box,
+    conic-gradient(from var(--pill-angle),#fff6cb,#78c1f4,#fff,#f6be64,#fff6cb) border-box;
+  box-shadow: 0 8px 22px -8px #6cc8ff80, 0 0 14px #ffe0a340, 0 0 0 1px #0c294a;
+}
+.status-pill.status-day:hover { box-shadow:0 10px 28px -7px #80cbffbb,0 0 15px #ffdb8b88; }
+.status-pill.status-day .flip { filter: drop-shadow(0 1px 1px #fff8); }
+.status-pill.status-day .flip-face, .status-pill.status-day .flip-back {
+  background: none; color:#082038; -webkit-text-fill-color:#082038;
+  text-shadow:0 0 6px #f4fbff,0 0 2px #fff; font-weight:700;
+}
+.sky.sky-day { background:linear-gradient(180deg,#4b99d8,#b8dff7 77%,#f3f4e6); }
+.sky-day .sky-glow { background:radial-gradient(ellipse at 25% 20%,#ffe5a788,transparent 58%); }
+.sky-day .sky-clouds-back { opacity:.36; filter:brightness(1.9); }
+.sky-day .sky-clouds-front { opacity:.56; }
+.sky-day .sky-clouds-veil { opacity:.24; }
+.sky-day .sky-moonlight { background:radial-gradient(closest-side,#fff0a7a1,#ffe5a42a 55%,transparent); }
+.sky-sun { display:block; width:100%; height:100%; border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#fffef1 10%,#fff7cb 40%,#ffd36d 75%,#f7a92b);
+  box-shadow:0 0 5px 2px #fff6bda8,0 0 14px 4px #ffcf697a; }
+
+/* Earned degree: a full-bleed real campus photograph with a legible, layered navy treatment. */
+#credentials .cred-card.cred-degree {
+  position:relative; isolation:isolate; overflow:hidden;
+  grid-template-columns:minmax(0,1fr) 150px; min-height:290px!important;
+  padding:clamp(22px,4vw,46px)!important; column-gap:24px;
+  border:1px solid #7596b55c; border-radius:22px;
+  background:linear-gradient(90deg,#081629 0%,#081629f0 25%,#081629a8 52%,#08162924 100%),
+    linear-gradient(0deg,#06101eaa,transparent 60%),url('/certs/byui-campus.jpg') 74% 47%/cover no-repeat;
+  box-shadow:0 18px 38px -25px #000, inset 0 1px 0 #ffffff1a;
+}
+#credentials .cred-card.cred-degree .cred-heading,
+#credentials .cred-card.cred-degree .cred-description { max-width:46ch!important; color:#e2eaf5!important; text-shadow:0 1px 5px #000; }
+#credentials .cred-card.cred-degree .degree-title { color:#fff; font-family:"Barlow Condensed",Barlow,sans-serif; font-weight:700; font-size:clamp(30px,4.6vw,56px); letter-spacing:-.012em; line-height:.98; }
+#credentials .cred-card.cred-degree .degree-university { color:#d3dfea; font-size:clamp(15px,1.6vw,19px); font-weight:500; }
+#credentials .cred-card.cred-degree .cred-description { margin-top:12px!important; font-size:15px!important; line-height:1.6!important; display:block; }
+#credentials .cred-card.cred-degree .cred-campus { width:150px!important; grid-row:1 / span 4!important; align-self:center; justify-self:end; background:#06142699!important; border:1px solid #d7ecff4d; border-radius:15px; padding:14px!important; backdrop-filter:blur(5px); }
+#credentials .cred-card.cred-degree .cred-campus .cred-campus-logo { width:120px!important; max-width:100%; background:none; padding:0; aspect-ratio:auto; filter:none!important; transform:none!important; opacity:1!important; }
+#credentials .cred-card.cred-degree .degree-actions { grid-column:1; grid-row:3; align-self:end; justify-content:flex-start; gap:10px; flex-wrap:wrap; }
+#credentials .cred-card.cred-degree .cred-status.is-earned { background:#062d25ed!important; color:#b3f5d7; border:1px solid #72d9ae9e; padding:6px 12px; font-weight:700; font-size:13px; }
+.degree-date { color:#e7edf5; font-size:14px; font-weight:500; text-shadow:0 1px 4px #000; }
+.degree-photo-credit { grid-column:1 / -1; grid-row:4; color:#c9d6e6; font-size:11px; margin-top:16px; text-shadow:0 1px 4px #000; }
+.degree-photo-credit a { text-decoration:underline; text-underline-offset:2px; }
+@media(max-width:639px) {
+  #credentials .cred-card.cred-degree {
+    grid-template-columns:minmax(0,1fr) 82px; min-height:300px!important;
+    padding:20px!important; column-gap:12px; background-position:50% 50%;
+    background-image:linear-gradient(90deg,#081629f5,#081629b5 58%,#08162950),linear-gradient(0deg,#081629d9,transparent),url('/certs/byui-campus.jpg');
+  }
+  #credentials .cred-card.cred-degree .cred-campus { width:82px!important; padding:8px!important; align-self:start; }
+  #credentials .cred-card.cred-degree .cred-campus .cred-campus-logo { width:66px!important; }
+  #credentials .cred-card.cred-degree .degree-actions { grid-column:1/-1; }
+  #credentials .cred-card.cred-degree .degree-title { font-size:31px; }
+  .degree-break { display:none; }
+}

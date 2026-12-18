@@ -30,7 +30,7 @@ export default function RecruiterPage() {
           <h1 className="mt-3 font-display text-[clamp(44px,6vw,84px)] font-bold uppercase leading-[0.9]">
             Joseph Allan <span className="title-accent">Kamara</span>
           </h1>
-          <p className="mt-4 text-[18px] text-snow/85">B.S. Cybersecurity, BYU-Idaho, graduating December 2026. Based in Rexburg, Idaho, open to relocation and remote.</p>
+          <p className="mt-4 text-[18px] text-snow/85">B.S. Cybersecurity, BYU-Idaho, earned December 2026. Based in Rexburg, Idaho, open to relocation and remote.</p>
         </div>
         <dl className="grid gap-1 text-[15px] md:col-span-4 md:text-right">
           <div><dt className="sr-only">Email</dt><dd><a href={`mailto:${EMAIL}`} className="tap text-[#8AD4FF] hover:text-white">{EMAIL}</a></dd></div>
