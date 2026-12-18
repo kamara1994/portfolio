@@ -1830,6 +1830,7 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   position:relative; display:inline-block; white-space:nowrap;
   --split-left-glow:#77d8ff; --split-right-glow:#73f0db;
   --split-pulse:#e5fbff; --split-halo:#73dfff;
+  --split-duration:480ms; --split-join:394ms;
 }
 :root[data-theme="day"] .nav-split-label {
   --split-left-glow:#1c679d; --split-right-glow:#147a79;
@@ -1857,35 +1858,42 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   box-shadow:0 1px 5px var(--split-halo); transform:scaleX(0); opacity:0;
 }
 @media (prefers-reduced-motion:no-preference) {
-  .nav-glass-link:is(:hover,:focus-visible) .nav-split-original { opacity:0; }
+  .nav-glass-link:is(:hover,:focus-visible) .nav-split-original {
+    animation:nav-restore-word var(--split-duration) linear both;
+  }
   .nav-glass-link:is(:hover,:focus-visible) .nav-split-half {
-    opacity:1; animation-duration:.56s; animation-timing-function:cubic-bezier(.2,.78,.2,1);
+    animation-duration:var(--split-duration); animation-timing-function:linear;
     animation-fill-mode:both;
+    text-shadow:0 0 5px var(--split-glow),0 0 9px var(--split-glow);
   }
   .nav-glass-link:is(:hover,:focus-visible) .nav-split-left { animation-name:nav-merge-left; }
   .nav-glass-link:is(:hover,:focus-visible) .nav-split-right { animation-name:nav-merge-right; }
   .nav-glass-link:is(:hover,:focus-visible) .nav-split-label::before {
-    animation:nav-fusion-pulse .42s .34s ease-out both;
+    animation:nav-fusion-pulse 300ms var(--split-join) ease-out both;
   }
   .nav-glass-link:is(:hover,:focus-visible) .nav-split-label::after {
-    animation:nav-fusion-line .46s .40s cubic-bezier(.2,.78,.2,1) both;
+    animation:nav-fusion-line 340ms var(--split-join) cubic-bezier(.2,.78,.2,1) both;
   }
 }
+/* Only transform and opacity animate: the glows are static paint on each
+   half. Restore the intact text during the final crossfade to remove any seam. */
 @keyframes nav-merge-left {
-  0% { transform:translateX(-14px); opacity:.15; filter:blur(2px); text-shadow:0 0 0 transparent; }
-  35% { opacity:1; text-shadow:-2px 0 5px var(--split-glow),-6px 0 10px var(--split-glow); }
-  72% { transform:translateX(-1px); filter:blur(0); text-shadow:0 0 6px var(--split-glow); }
-  100% { transform:translateX(0); opacity:1; filter:blur(0); text-shadow:none; }
+  0% { transform:translate3d(-14px,0,0); opacity:.3; animation-timing-function:cubic-bezier(.16,.72,.23,1); }
+  82% { transform:translate3d(0,0,0); opacity:1; }
+  100% { transform:translate3d(0,0,0); opacity:0; }
 }
 @keyframes nav-merge-right {
-  0% { transform:translateX(14px); opacity:.15; filter:blur(2px); text-shadow:0 0 0 transparent; }
-  35% { opacity:1; text-shadow:2px 0 5px var(--split-glow),6px 0 10px var(--split-glow); }
-  72% { transform:translateX(1px); filter:blur(0); text-shadow:0 0 6px var(--split-glow); }
-  100% { transform:translateX(0); opacity:1; filter:blur(0); text-shadow:none; }
+  0% { transform:translate3d(14px,0,0); opacity:.3; animation-timing-function:cubic-bezier(.16,.72,.23,1); }
+  82% { transform:translate3d(0,0,0); opacity:1; }
+  100% { transform:translate3d(0,0,0); opacity:0; }
+}
+@keyframes nav-restore-word {
+  0%,82% { opacity:0; }
+  100% { opacity:1; }
 }
 @keyframes nav-fusion-pulse {
   0% { opacity:0; transform:translate(-50%,-50%) scaleY(.25); }
-  25% { opacity:.8; transform:translate(-50%,-50%) scaleY(1); }
+  20% { opacity:.8; transform:translate(-50%,-50%) scaleY(1); }
   100% { opacity:0; transform:translate(-50%,-50%) scaleY(.65); }
 }
 @keyframes nav-fusion-line {

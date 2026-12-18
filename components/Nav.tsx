@@ -20,6 +20,13 @@ export default function Nav() {
   const [current, setCurrent] = useState('')
   const [hover, setHover] = useState<string | null>(null)
   const pill = useRef<HTMLUListElement>(null)
+  const pointerFrame = useRef<number | null>(null)
+  const pointerX = useRef(0)
+
+  // Coalesce high-frequency pointer motion to one glass update per frame.
+  useEffect(() => () => {
+    if (pointerFrame.current !== null) cancelAnimationFrame(pointerFrame.current)
+  }, [])
 
   // Glass light follows the mouse: snaps to the hovered link, otherwise rests on the section in view.
   useLayoutEffect(() => {
@@ -68,8 +75,13 @@ export default function Nav() {
             ref={pill}
             className="nav-glass"
             onPointerMove={(e) => {
-              const r = e.currentTarget.getBoundingClientRect()
-              e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
+              pointerX.current = e.clientX
+              if (pointerFrame.current !== null) return
+              pointerFrame.current = requestAnimationFrame(() => {
+                pointerFrame.current = null
+                const box = pill.current
+                if (box) box.style.setProperty('--mx', `${pointerX.current - box.getBoundingClientRect().left}px`)
+              })
             }}
             onPointerLeave={() => setHover(null)}
           >
@@ -82,8 +94,9 @@ export default function Nav() {
                     href={l.href}
                     data-id={id}
                     onPointerEnter={() => setHover(id)}
+                    onPointerLeave={() => setHover(h => h === id ? null : h)}
                     onFocus={() => setHover(id)}
-                    onBlur={() => setHover(null)}
+                    onBlur={() => setHover(h => h === id ? null : h)}
                     aria-current={current === id ? 'true' : undefined}
                     className={`nav-glass-link ${current === id ? 'is-current' : ''} ${(hover ?? current) === id ? 'is-lit' : ''}`}
                   >
