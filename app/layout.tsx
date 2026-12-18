@@ -12,6 +12,8 @@ import LiveIcons from '@/components/LiveIcons'
 import AIChat from '@/components/AIChat'
 import MobileDock from '@/components/MobileDock'
 import CursorLight from '@/components/CursorLight'
+import { PortfolioTheme } from '@/components/PortfolioTheme'
+import { themeInitScript } from '@/lib/theme-init'
 
 const SITE = 'https://josephkamara.vercel.app'
 const DESCRIPTION =
@@ -56,12 +58,14 @@ export const viewport: Viewport = { themeColor: '#05080F' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: themeInitScript }} /></head>
       <body className="bg-ink font-sans text-snow">
         <a href="#main" className="skip-link">Skip to content</a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_LD) }} />
         {/* Canary: a decoy key and endpoint. Nothing on the site uses them; any use triggers a security alert. */}
         <script type="application/json" id="app-runtime" dangerouslySetInnerHTML={{ __html: JSON.stringify(CANARY_CONFIG) }} />
+        <PortfolioTheme>
         <VisitTracker />
         <NavMemory />
         <LiveIcons />
@@ -69,6 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AIChat />
         <MobileDock />
         <CursorLight />
+        </PortfolioTheme>
       </body>
     </html>
   )

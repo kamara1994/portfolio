@@ -5,13 +5,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: '#05080F',      // base: rich blue-black
-        panel: '#0B111D',
-        raised: '#121A2A',
-        snow: '#EEF2F8',     // primary text
-        smoke: '#8D97AA',    // secondary text
-        signal: '#7FA6FF',   // focus + active state only
-        line: 'rgba(150,170,210,0.16)',
+        ink: 'rgb(var(--theme-ink) / <alpha-value>)',      // base: rich blue-black
+        panel: 'rgb(var(--theme-panel) / <alpha-value>)',
+        raised: 'rgb(var(--theme-raised) / <alpha-value>)',
+        snow: 'rgb(var(--theme-snow) / <alpha-value>)',     // primary text
+        smoke: 'rgb(var(--theme-smoke) / <alpha-value>)',    // secondary text
+        signal: 'rgb(var(--theme-signal) / <alpha-value>)',   // focus + active state only
+        line: 'var(--theme-line)',
       },
       fontFamily: {
         sans: ['Barlow', 'system-ui', 'sans-serif'],
