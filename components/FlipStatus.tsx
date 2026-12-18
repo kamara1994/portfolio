@@ -103,6 +103,7 @@ function LivingSky({ hover, day }: { hover: boolean; day: boolean }) {
 
       {!day && <span className="sky-shooting-star" />}
       <SkyShader hover={hover} day={day} />
+      {day && <span className="sky-day-sun-overlay" />}
       <span className="sky-sheen" />
     </span>
   )

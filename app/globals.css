@@ -1694,3 +1694,16 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   #credentials .cred-card.cred-degree .cred-description { grid-column:1; }
   #credentials .cred-card.cred-degree .degree-actions { grid-column:1 / -1; }
 }
+
+/* A separate luminous solar disc stays clearly visible even on WebGL/fallback skies. */
+.sky.sky-day > .sky-day-sun-overlay {
+  display:block!important; position:absolute; z-index:2; left:7px; top:50%;
+  width:22px; height:22px; border-radius:50%; transform:translateY(-50%);
+  background:radial-gradient(circle at 39% 36%,#fff9bc 0%,#ffdf65 37%,#ffb92e 72%,#f58d16 100%);
+  border:1px solid #fff6a8;
+  box-shadow:0 0 6px 2px #ffc443d9,0 0 12px 4px #ffbd4e81;
+  pointer-events:none;
+}
+.sky.sky-day .sky-moon-track { visibility:hidden; }
+#credentials .cred-card.cred-degree .degree-actions { display:flex!important; gap:10px; }
+@media(max-width:639px){.sky.sky-day > .sky-day-sun-overlay { width:18px;height:18px;left:5px; }}

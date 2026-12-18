@@ -27,7 +27,7 @@ float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<6;
 vec2 moonPos(){
   float r=R.y*.25;
   float k=.5-.5*cos(T*3.14159/44.);
-  float x=mix(r*1.35,R.x-r*1.35,k);
+  float x=mix(mix(r*1.35,R.x-r*1.35,k),R.y*.46,D);
   float y=R.y*.5+R.y*.06*sin(k*3.14159);
   return vec2(x,y);
 }
