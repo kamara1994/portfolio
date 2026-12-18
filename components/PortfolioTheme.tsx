@@ -40,7 +40,7 @@ export function PortfolioTheme({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!ready) return
     document.documentElement.dataset.theme = day ? 'day' : 'night'
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', day ? '#f4f7fb' : '#05080F')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', day ? '#cad4e0' : '#05080F')
   }, [day, ready])
 
   const toggle = () => {
